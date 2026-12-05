@@ -3,19 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GZLab · Todo tu negocio, funcionando solo</title>
+<title>GZLab · Automatización de procesos para tu negocio</title>
 <meta name="description" content="Contesta a tus clientes por WhatsApp y por teléfono, apunta las citas y te avisa de lo importante. Agenda, clientes y tus números en una app sencilla, adaptada a tu negocio.">
-<meta name="theme-color" content="#14161B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161B'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23D6B04A' text-anchor='middle'%3EGZ%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preload" href="letra/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cstyle%3E.i%7Bfill%3A%23111111%7D.s%7Bstroke%3A%23111111%7D.m%7Bstroke%3A%235B47B8%7D.z%7Bstroke%3A%232383E2%7D.v%7Bfill%3A%2316A34A%7D%40media%20(prefers-color-scheme%3A%20dark)%7B.i%7Bfill%3A%23FFFFFF%7D.s%7Bstroke%3A%23FFFFFF%7D.m%7Bstroke%3A%23A898F0%7D.z%7Bstroke%3A%237DB8F2%7D.v%7Bfill%3A%234ADE80%7D%7D%3C%2Fstyle%3E%3Cpath%20d%3D%22M12.000%2014.000%20L47.000%2014.000%20M48.284%2017.345%20L15.716%2046.655%20M17.000%2050.000%20L52.000%2050.000%22%20fill%3D%22none%22%20class%3D%22s%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22butt%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2214%22%20r%3D%226%22%20class%3D%22i%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2214%22%20r%3D%225%22%20fill%3D%22none%22%20class%3D%22m%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2250%22%20r%3D%225%22%20fill%3D%22none%22%20class%3D%22z%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2250%22%20r%3D%227%22%20class%3D%22v%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(letra/inter-latin.woff2) format('woff2')}
 :root{
-  --bg:#14161B; --s1:#1B1E25; --s2:#232730; --li:#2F3440; --li2:#454B59;
-  --tx:#F4EFE4; --mu:#B9B2A4; --ac:#D6B04A; --ac2:#F0D27A; --acBg:rgba(214,176,74,.10); --acLi:rgba(214,176,74,.45);
-  --pu:#A58BFF; --pu2:#C9B8FF; --puBg:rgba(165,139,255,.12); --puLi:rgba(165,139,255,.5);
-  --ok:#8FD19E; --da:#F08A7E; --tel:#0E0F12;
+  --bg:#FFFFFF; --s1:#FFFFFF; --s2:#F6F5F4; --gr:#F6F5F4; --li:#E9E9E7; --li2:#D3D1CB;
+  --tx:#191919; --mu:#615D59; --ac:#1E3A8A; --ac2:#2A4BA8; --on:#FFFFFF; --acBg:#E8EEF9; --acLi:#B9C7E8;
+  --pu:#5B47B8; --pu2:#4A3A9C; --puBg:#EFECFA; --puLi:#CFC6F0;
+  --ok:#15803D; --da:#B42318; --tel:#1F2430; --cab:rgba(255,255,255,.92);
+  --sombra:0 1px 2px rgba(0,0,0,.04),0 12px 32px -16px rgba(0,0,0,.12);
   --radio:16px; --ancho:1120px;
-  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -24,120 +29,174 @@ a{color:inherit}
 img,svg{max-width:100%;display:block}
 .contenedor{width:100%;max-width:var(--ancho);margin:0 auto;padding:0 16px}
 @media (min-width:720px){.contenedor{padding:0 32px}}
-
-/* Fondo: cuadrícula suave, brillo dorado y púrpura */
-.fondo{position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(600px 400px at 85% -5%, rgba(214,176,74,.14), transparent 70%),
-    radial-gradient(520px 400px at -10% 30%, rgba(165,139,255,.10), transparent 70%),
-    radial-gradient(500px 380px at 110% 75%, rgba(165,139,255,.06), transparent 70%),
-    linear-gradient(var(--bg),var(--bg));}
-.fondo::after{content:"";position:absolute;inset:0;
-  background-image:linear-gradient(rgba(244,239,228,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(244,239,228,.035) 1px,transparent 1px);
-  background-size:44px 44px;
-  mask-image:linear-gradient(to bottom,#000 0%,transparent 75%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 75%)}
+.fondo{display:none}
 
 /* Cabecera */
-header{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(20,22,27,.72);border-bottom:1px solid rgba(47,52,64,.6)}
-.barra{display:flex;align-items:center;justify-content:space-between;height:64px}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.01em}
-.marca .logo{width:34px;height:34px;border-radius:9px;background:var(--acBg);border:1px solid var(--acLi);display:grid;place-items:center;color:var(--ac);font-size:14px;font-weight:800;letter-spacing:.02em}
-.marca span b{color:var(--ac)}
-nav ul{display:none;list-style:none;margin:0;padding:0;gap:22px}
-nav a{text-decoration:none;color:var(--mu);font-size:14.5px}
-nav a:hover{color:var(--tx)}
-@media (min-width:1000px){nav ul{display:flex}}
-.boton{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:15px;border-radius:999px;padding:11px 20px;transition:transform .15s ease, background .15s ease, border-color .15s ease}
-.boton:hover{transform:translateY(-1px)}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:var(--cab);border-bottom:1px solid transparent;transition:border-color .2s}
+header.bajado{border-bottom-color:var(--li)}
+/* Barra como Notion: menú a la izquierda, logo en el centro, «Me interesa» a la derecha, a todo lo ancho */
+.barra{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:64px;gap:12px;max-width:none}
+@media (min-width:720px){.barra{padding:0 28px}}
+.izq{justify-self:start;display:flex;align-items:center}
+.marca{display:flex;align-items:center;text-decoration:none;color:var(--tx)}
+.marca svg{height:26px;width:auto;display:block}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:20px}
+nav a{text-decoration:none;color:var(--tx);font-size:14.5px;font-weight:500;white-space:nowrap}
+nav a:hover{color:var(--ac)}
+.boton{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:16px;border-radius:8px;padding:10px 18px;border:1px solid transparent;transition:background .15s ease,border-color .15s ease,color .15s ease}
 button.boton{font-family:inherit;cursor:pointer;background:none;color:var(--tx)}
-.boton.primario{background:var(--ac);color:#14161B}
+.boton.primario{background:var(--ac);color:var(--on)}
 .boton.primario:hover{background:var(--ac2)}
-.boton.secundario{border:1px solid var(--li2);color:var(--tx)}
-.boton.secundario:hover{border-color:var(--pu)}
-.barra .boton{padding:8px 16px;font-size:14px}
+.boton.secundario{background:var(--acBg);color:var(--ac)}
+.boton.secundario:hover{background:#DCE5F6}
+.barra .boton{padding:6px 14px;font-size:15px}
+@media (max-width:480px){.barra .boton{padding:6px 11px;font-size:14px}.marca svg{height:24px}}
+.derecha{justify-self:end;display:flex;align-items:center}
+.menu-btn{width:38px;height:38px;border:0;background:none;padding:9px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.menu-btn span{display:block;height:2px;border-radius:2px;background:var(--tx);transition:transform .25s ease,opacity .2s ease}
+header.abierto .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+header.abierto .menu-btn span:nth-child(2){opacity:0}
+header.abierto .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* Pantallas estrechas: tres rayas y panel que sale desde la izquierda a pantalla completa */
+@media (max-width:1299px){
+  .barra{grid-template-columns:auto auto minmax(0,1fr);gap:8px}
+  .menu-btn{margin-left:-8px}
+  header{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+  header.abierto{border-bottom-color:var(--li)}
+  nav ul{position:fixed;top:64px;left:0;right:0;bottom:0;flex-direction:column;gap:0;background:var(--bg);padding:12px 20px 32px;overflow-y:auto;transform:translateX(-100%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.7,.2,1),visibility .32s}
+  header.abierto nav ul{transform:none;visibility:visible}
+  nav li a{display:block;padding:18px 2px;font-size:22px;font-weight:600;letter-spacing:-.01em;border-bottom:1px solid var(--li)}
+}
+@media (min-width:1300px){.menu-btn{display:none}}
+@media (prefers-reduced-motion:reduce){nav ul{transition:none}}
 
-/* Portada */
-.portada{padding:64px 0 40px}
-.portada .rejilla{display:grid;gap:48px;align-items:center}
-@media (min-width:960px){.portada{padding:96px 0 72px}.portada .rejilla{grid-template-columns:1fr 1fr}}
-.etiqueta{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--ac);background:var(--acBg);border:1px solid rgba(214,176,74,.3);border-radius:999px;padding:5px 12px;letter-spacing:.02em}
-.etiqueta .punto{width:7px;height:7px;border-radius:50%;background:var(--pu);animation:latido 2.4s infinite}
-@keyframes latido{0%{box-shadow:0 0 0 0 rgba(165,139,255,.6)}70%{box-shadow:0 0 0 9px rgba(165,139,255,0)}100%{box-shadow:0 0 0 0 rgba(165,139,255,0)}}
-h1{font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.03em;margin:20px 0 18px;font-weight:750}
-h1 .dorado{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.entradilla{font-size:clamp(17px,2.2vw,19px);color:var(--mu);max-width:560px;margin:0 0 30px}
-.entradilla strong{color:var(--tx);font-weight:600}
-.acciones{display:flex;flex-wrap:wrap;gap:12px}
+/* Portada: título centrado con palabra en pastilla (estilo Notion) y esquema apaisado que cuenta casos reales */
+.portada{padding:32px 0 24px;text-align:center}
+@media (min-width:960px){.portada{padding:64px 0 40px}}
+.portada .rejilla{display:grid;gap:32px;justify-items:center}
+@media (min-width:960px){.portada .rejilla{gap:44px}}
+/* Dos líneas siempre: la línea más larga («• se organiza solo.») mide 8,35 veces la letra */
+h1{font-size:min(clamp(44px,7.8vw,92px),calc((100vw - 32px) / 8.6));line-height:1.16;letter-spacing:-.045em;margin:0 0 20px;font-weight:700;text-wrap:balance}
+.pildora{display:inline-block;background:var(--puBg);border-radius:.34em;padding:0 .2em 0 .14em;margin:0 .02em;white-space:nowrap;line-height:1.02;vertical-align:baseline}
+.pildora .punto{display:inline-block;width:.26em;height:.26em;border-radius:50%;background:var(--pu);margin:0 .14em 0 .06em;vertical-align:.2em;animation:punto 2.4s ease-in-out infinite}
+@keyframes punto{50%{transform:scale(.72)}}
+.rota{display:inline-block;white-space:nowrap;text-align:left;transition:width .5s cubic-bezier(.2,.7,.2,1);clip-path:inset(-.05em 0 -.3em 0)}
+.rota span{display:inline-block;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .35s ease}
+.rota span.sale{transform:translateY(-70%);opacity:0}
+.rota span.entra{transform:translateY(70%);opacity:0}
+/* Subtítulo: en el móvil, dos líneas a todo lo ancho; desde 900 px, una sola línea tan ancha como el título (la frase mide 35,7 veces su letra) */
+.entradilla{font-size:min(calc((100vw - 32px) * 2 / 38),20px);color:var(--mu);margin:0 auto;line-height:1.45}
+@media (min-width:900px){.entradilla{font-size:calc(clamp(44px,7.8vw,92px) * .233);white-space:nowrap}}
 
 /* Esquema: entra → IA → sale */
-.flujo{background:linear-gradient(180deg,var(--s1),rgba(27,30,37,.6));border:1px solid var(--li);border-radius:22px;padding:18px 16px 16px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
-.cab-flujo{display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--mu);margin-bottom:16px}
-.cab-flujo .estado{color:var(--ok);display:flex;align-items:center;gap:6px}
-.cab-flujo .estado::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
-.esquema{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0 26px;align-items:center}
-@media (min-width:520px){.esquema{gap:0 40px}}
-.esquema svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.col{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
-.nodo{padding:9px 11px;border-radius:12px;border:1px solid var(--li2);background:var(--s1);display:flex;flex-direction:column;gap:2px}
-.nodo .t{font-size:13.5px;font-weight:650;line-height:1.2}
-.nodo .e{font-size:11px;color:var(--mu);line-height:1.25}
-.col.sale .nodo{border-color:var(--acLi);background:linear-gradient(180deg,var(--acBg),var(--s1))}
-.ia{position:relative;z-index:1;width:clamp(72px,11vw,96px);aspect-ratio:1/1.05;border-radius:20px;border:1px solid var(--pu);background:radial-gradient(circle at 50% 35%,var(--puBg),transparent 75%),var(--s1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;box-shadow:0 0 0 6px var(--puBg),0 0 40px -6px var(--puLi);animation:respira 3.2s ease-in-out infinite}
-.ia b{font-size:20px;color:var(--pu);font-weight:800}
-.ia span{font-family:var(--mono);font-size:10px;color:var(--mu);line-height:1.3}
-@keyframes respira{50%{box-shadow:0 0 0 9px var(--puBg),0 0 56px -4px var(--puLi)}}
-.linea{fill:none;stroke:var(--li2);stroke-width:1.6;opacity:.9}
-.pulso{fill:none;stroke:var(--pu);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:12 188;animation:corre 2.8s linear infinite;filter:drop-shadow(0 0 4px var(--pu))}
-@keyframes corre{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
-.pie-flujo{margin-top:16px;padding-top:12px;border-top:1px dashed var(--li2);font-family:var(--mono);font-size:11.5px;color:var(--mu);text-align:center}
-.pie-flujo b{color:var(--pu);font-weight:600}
-@media (max-width:420px){.nodo{padding:7px 8px}.nodo .t{font-size:12.5px}.nodo .e{font-size:10.5px}}
+.flujo{width:100%;border-radius:24px;padding:28px 12px;text-align:left;position:relative;overflow:hidden;
+  background:radial-gradient(closest-side,rgba(91,71,184,.10),transparent) center/620px 420px no-repeat,var(--gr)}
+@media (min-width:760px){.flujo{padding:56px 52px}}
+.esquema{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0 20px;align-items:center}
+.esquema>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.col{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.nodo{position:relative;padding:12px 4px 10px;border-radius:14px;background:var(--s1);display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;
+  box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 12px -6px rgba(0,0,0,.08);transition:box-shadow .35s ease,transform .35s ease}
+.nodo .ico{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.nodo .ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nodo .tx{display:flex;flex-direction:column;min-width:0}
+.nodo .t{font-size:12.5px;font-weight:600;line-height:1.2}
+.nodo .d{display:none}
+.nodo.activo{box-shadow:0 0 0 2px var(--c),0 12px 28px -10px rgba(0,0,0,.18);transform:translateY(-2px)}
+.ia{position:relative;z-index:1;width:76px;aspect-ratio:1;border-radius:22px;background:var(--pu);display:grid;place-items:center;align-content:center;gap:2px;
+  box-shadow:0 0 0 8px var(--puBg),0 14px 30px -12px rgba(91,71,184,.6);transition:box-shadow .4s ease}
+.ia b{font-size:22px;color:#fff;font-weight:800;letter-spacing:.02em;line-height:1}
+.ia .piensa{display:flex;gap:4px;height:6px;opacity:0;transition:opacity .25s}
+.ia .piensa i{width:5px;height:5px;border-radius:50%;background:#fff;animation:piensa 1s ease-in-out infinite}
+.ia .piensa i:nth-child(2){animation-delay:.15s}.ia .piensa i:nth-child(3){animation-delay:.3s}
+@keyframes piensa{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+.ia.pensando{box-shadow:0 0 0 14px var(--puBg),0 0 0 28px rgba(91,71,184,.05),0 14px 30px -12px rgba(91,71,184,.6)}
+.ia.pensando .piensa{opacity:1}
+.linea{fill:none;stroke:#D3D1CB;stroke-width:1.5}
+.viaje{fill:none;stroke:var(--pu);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:0 100;opacity:0;transition:opacity .5s ease}
+.viaje.va{opacity:1;animation:viaje .8s cubic-bezier(.45,0,.3,1) forwards}
+@keyframes viaje{from{stroke-dasharray:0 100}to{stroke-dasharray:100 0}}
+@media (min-width:760px){
+  .col{gap:18px}.col.entra{align-items:flex-start}.col.sale{align-items:flex-end}
+  .nodo{flex-direction:row;width:min(330px,100%);height:70px;padding:0 16px 0 14px;gap:14px;text-align:left;border-radius:16px}
+  .nodo .ico{width:40px;height:40px}
+  .nodo .ico svg{width:19px;height:19px}
+  .nodo .t{font-size:16px}
+  .nodo .d{display:block;font-size:13px;color:var(--mu);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:0;opacity:0;transition:max-height .35s ease,opacity .35s ease,margin .35s ease}
+  .nodo.activo .d{max-height:20px;opacity:1;margin-top:3px}
+  .col.sale .nodo.activo .d{color:var(--ok);font-weight:500}
+  .ia{width:136px;border-radius:36px;gap:8px;box-shadow:0 0 0 14px var(--puBg),0 20px 40px -16px rgba(91,71,184,.6)}
+  .ia b{font-size:40px}
+  .ia .piensa{height:8px;gap:6px}.ia .piensa i{width:7px;height:7px}
+  .ia.pensando{box-shadow:0 0 0 22px var(--puBg),0 0 0 44px rgba(91,71,184,.05),0 20px 40px -16px rgba(91,71,184,.6)}
+  .linea{stroke-width:2}.viaje{stroke-width:3}
+}
 
-/* Tu horario vuelve a ser tuyo: dos barras de 24 h, tu día y el de la IA (27/11) */
-#horario .titulo-seccion{max-width:760px}
-.dia24{background:linear-gradient(180deg,var(--s1),rgba(27,30,37,.6));border:1px solid var(--li);border-radius:22px;padding:22px 16px 20px}
+/* Construido con la mejor tecnología (como la fila de marcas de Notion) */
+.logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 44px;max-width:1000px;margin:0 auto}
+.logo-t{display:inline-flex;align-items:center;gap:9px;font-size:clamp(18px,2vw,22px);font-weight:700;letter-spacing:-.025em;color:#8A8781;white-space:nowrap}
+.logo-t svg{width:1.15em;height:1.15em;fill:currentColor}
+.logo-t.mas{font-weight:500;font-size:clamp(15px,1.6vw,17px)}
+.conecta{text-align:center;padding:8px 0 0}
+.conecta p{margin:0 0 18px;color:var(--mu);font-size:16px}
+.herramientas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px;margin:0 auto}
+.herr{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:999px;background:var(--gr);font-size:15px;font-weight:500;white-space:nowrap}
+.herr i{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center}
+.herr svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Tu horario vuelve a ser tuyo (dentro de Recepcionista) */
+.horario-recep{margin-top:26px;padding-top:24px;border-top:1px solid var(--li)}
+.horario-recep h4{margin:0 0 4px;font-size:21px;letter-spacing:-.025em;line-height:1.2}
+.horario-recep h4 .acento{color:var(--ac)}
+.horario-recep>p{margin:0 0 16px}
+.bloque .dia24{background:var(--s1)}
+.bloque .barra24 span{border-right-color:var(--s1)}
+.bloque .momento,.bloque .ni span{background:var(--gr)}
+.dia24{background:var(--gr);border-radius:var(--radio);padding:22px 16px 20px}
 @media (min-width:720px){.dia24{padding:30px 30px 26px}}
 .filas24{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center}
 .filas24 .quien{font-weight:700;font-size:14px;text-align:right}
 .filas24 .quien.de-ia{color:var(--pu)}
-.barra24{display:flex;height:30px;border-radius:9px;overflow:hidden}
-.barra24 span{display:grid;place-items:center;font-size:12.5px;font-weight:600;padding:0 4px;min-width:0;overflow:hidden;white-space:nowrap;border-right:1px solid var(--bg)}
+.barra24{display:flex;height:30px;border-radius:8px;overflow:hidden}
+.barra24 span{display:grid;place-items:center;font-size:12.5px;font-weight:600;padding:0 4px;min-width:0;overflow:hidden;white-space:nowrap;border-right:2px solid var(--gr)}
 .barra24 span:last-child{border-right:0}
-.barra24 .libre{background:var(--s2);color:var(--mu)}
-.barra24 .curro{background:linear-gradient(180deg,var(--ac2),var(--ac));color:#14161B}
-.barra24.de-ia{background:rgba(165,139,255,.16);box-shadow:inset 0 0 0 1px var(--puLi)}
+.barra24 .libre{background:var(--s1);color:var(--mu)}
+.barra24 .curro{background:var(--ac);color:var(--on)}
+.barra24.de-ia{background:var(--puBg);box-shadow:inset 0 0 0 1px var(--puLi)}
 .barra24.de-ia span{width:100%;color:var(--pu);border:0}
 .dia24.visible .barra24.de-ia{animation:iaLate 2.8s ease-in-out infinite}
-@keyframes iaLate{50%{background:rgba(165,139,255,.30)}}
+@keyframes iaLate{50%{box-shadow:inset 0 0 0 1px var(--pu)}}
 .barra24 .corto{display:none}
 @media (max-width:560px){.barra24 span{font-size:10.5px}.barra24 .largo{display:none}.barra24 .corto{display:inline}}
-.horas24{position:relative;height:18px;font-family:var(--mono);font-size:11px;color:var(--mu)}
-.horas24 span{position:absolute;transform:translateX(-50%)}
+.horas24{position:relative;height:18px;font-size:11.5px;color:var(--mu);font-variant-numeric:tabular-nums}
+.horas24 span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .horas24 span:first-child{transform:none}.horas24 span:last-child{transform:translateX(-100%)}
 .momentos{display:grid;gap:12px;margin-top:22px}
 @media (min-width:760px){.momentos{grid-template-columns:repeat(3,1fr)}}
-.momento{background:var(--s1);border:1px solid var(--puLi);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.momento{background:var(--s1);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .dia24.visible .momento{opacity:1;transform:none}
-.momento .cuando{font-family:var(--mono);font-size:12px;color:var(--pu);display:flex;justify-content:space-between;gap:8px}
-.momento .cuando b{color:var(--tx);font-weight:600}
+.momento .cuando{font-size:12.5px;color:var(--mu);display:flex;justify-content:space-between;gap:8px}
+.momento .cuando b{color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums}
 .momento .dice{font-size:15px;color:var(--tx)}
 .momento .hace{font-size:13.5px;color:var(--mu)}
-.momento .hace::before{content:"IA · ";color:var(--pu);font-family:var(--mono);font-size:12px}
+.momento .hace::before{content:"IA · ";color:var(--pu);font-weight:700;font-size:12.5px}
 .ni{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.ni span{font-size:15px;font-weight:600;border:1px solid var(--li2);border-radius:999px;padding:8px 16px}
+.ni span{font-size:14.5px;font-weight:600;background:var(--s1);border-radius:8px;padding:7px 14px}
 .remate{margin:18px 0 0;color:var(--mu);font-size:17px}
 .remate strong{color:var(--tx)}
-.tu-cierras{margin:-4px 0 10px;font-family:var(--mono);font-size:13px;color:var(--ac)}
+.tu-cierras{margin:-4px 0 10px;font-size:14px;font-weight:600;color:var(--pu)}
 @media (prefers-reduced-motion:reduce){.barra24.de-ia,.momento{opacity:1!important;transform:none!important;transition:none!important;animation:none!important}}
 
 /* Secciones */
-section{padding:72px 0}
-@media (min-width:960px){section{padding:96px 0}}
-.titulo-seccion{max-width:680px;margin-bottom:40px}
-.titulo-seccion .mini{font-family:var(--mono);font-size:12.5px;color:var(--ac);letter-spacing:.08em;text-transform:uppercase}
-h2{font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-.02em;margin:10px 0 12px;font-weight:720}
+section{padding:48px 0}
+@media (min-width:960px){section{padding:72px 0}}
+.titulo-seccion{max-width:760px;margin-bottom:32px}
+@media (min-width:960px){.titulo-seccion{margin-bottom:44px}}
+h2{font-size:clamp(32px,5vw,54px);line-height:1.06;letter-spacing:-.04em;margin:0 0 14px;font-weight:700;text-wrap:balance}
 h2 .morado{color:var(--pu)}
-.titulo-seccion p{color:var(--mu);margin:0;font-size:17px}
+h2 .acento{color:var(--ac)}
+.titulo-seccion p{color:var(--mu);margin:0;font-size:18px;text-wrap:pretty}
+.titulo-seccion .ante{font-size:14px;font-weight:600;color:var(--mu);margin:0 0 8px}
 #servicios .titulo-seccion{max-width:900px}
 
 /* Servicios: bloques + teléfono */
@@ -145,43 +204,41 @@ h2 .morado{color:var(--pu)}
 @media (min-width:980px){.servicios{grid-template-columns:minmax(0,1fr) 330px;gap:40px}}
 .bloques{display:grid;gap:16px}
 @media (min-width:680px){.bloques{grid-template-columns:repeat(2,1fr)}}
-.bloque{background:var(--s1);border:1px solid var(--li);border-radius:20px;padding:24px;transition:border-color .2s ease, box-shadow .2s ease}
-.bloque.visto{border-color:var(--acLi);box-shadow:0 10px 30px -18px rgba(214,176,74,.5)}
-.bloque.medida{grid-column:1/-1;border-style:dashed;border-color:var(--puLi);background:radial-gradient(420px 160px at 0% 0%,var(--puBg),transparent 70%),var(--s1)}
-.bloque.medida.visto{border-style:solid;border-color:var(--pu);box-shadow:0 10px 30px -18px var(--puLi)}
-.bloque .cab{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.icono{width:42px;height:42px;border-radius:12px;background:var(--acBg);border:1px solid rgba(214,176,74,.3);display:grid;place-items:center;color:var(--ac);flex:none}
-.icono svg{width:21px;height:21px}
-.medida .icono{background:var(--puBg);border-color:var(--puLi);color:var(--pu)}
-.bloque .nombre{font-family:var(--mono);font-size:12.5px;color:var(--ac);letter-spacing:.08em;text-transform:uppercase}
-.medida .nombre{color:var(--pu)}
-.bloque h3{margin:0 0 8px;font-size:21px;letter-spacing:-.015em}
+.bloque{background:var(--gr);border:1px solid transparent;border-radius:var(--radio);padding:24px;transition:border-color .2s ease,box-shadow .2s ease}
+.bloque.visto{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.bloque.medida{grid-column:1/-1;border-style:dashed;border-color:var(--puLi)}
+.bloque.medida.visto{border-style:solid;border-color:var(--pu);box-shadow:0 0 0 1px var(--pu)}
+.bloque .cab{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.icono{width:40px;height:40px;border-radius:50%;background:var(--c,#2383E2);display:grid;place-items:center;color:#fff;flex:none}
+.icono svg{width:20px;height:20px}
+.bloque.recep{--c:#2383E2;grid-column:1/-1}.bloque.app{--c:#D9730D}.bloque.mkt{--c:#E03E3E}.bloque.inf{--c:#0F7B6C}.bloque.con{--c:#0B6E99}.bloque.medida{--c:var(--pu)}
+.marcas{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 14px;font-size:13.5px;font-weight:600;color:#8A8781}
+.bloque.medida p{margin-bottom:14px}
+.bloque .nombre{font-size:15px;font-weight:500;color:var(--mu)}
+.bloque h3{margin:0 0 8px;font-size:24px;letter-spacing:-.03em;line-height:1.2}
 .bloque p{margin:0 0 16px;color:var(--mu);font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:inherit;font-size:13.5px;color:var(--tx);padding:6px 12px;border-radius:999px;background:var(--s2);border:1px solid var(--li);cursor:pointer;transition:border-color .15s, background .15s, color .15s}
-.chip:hover{border-color:var(--acLi)}
-.chip.visto{border-color:var(--ac);background:var(--acBg);color:var(--ac2)}
-.medida .chip:hover{border-color:var(--puLi)}
-.medida .chip.visto{border-color:var(--pu);background:var(--puBg);color:var(--pu2)}
-.toca{margin:14px 0 0;font-family:var(--mono);font-size:12px;color:var(--mu)}
+.chip{font:inherit;font-size:13.5px;font-weight:500;color:var(--tx);padding:6px 12px;border-radius:8px;background:var(--s1);border:1px solid var(--li);cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.chip:hover{border-color:var(--ac);color:var(--ac)}
+.chip.visto{border-color:var(--ac);background:var(--ac);color:var(--on)}
+.medida .chip:hover{border-color:var(--pu);color:var(--pu)}
+.medida .chip.visto{border-color:var(--pu);background:var(--pu);color:var(--on)}
+.toca{margin:0 0 14px;font-size:13.5px;color:var(--mu)}
 
 /* Teléfono de muestra */
-.muestra{display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--li);border-radius:24px;padding:16px 0 22px;scroll-margin-top:80px}
+.muestra{display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--gr);border-radius:var(--radio);padding:20px 0 24px;scroll-margin-top:80px}
 @media (min-width:980px){.muestra{position:sticky;top:84px}}
-.cab-card{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:12px;color:var(--mu);padding:0 18px}
-.cab-card .vivo{color:var(--ok);display:flex;align-items:center;gap:6px}
-.cab-card .vivo::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
 .vista{display:none;width:100%;flex-direction:column;align-items:center;gap:14px}
 .vista.activa{display:flex}
 .vista .que{width:100%;padding:0 18px}
 .vista .que h3{margin:0 0 4px;font-size:19px;letter-spacing:-.015em}
 .vista .que p{margin:0;font-size:14px;line-height:1.5;color:var(--mu)}
-.telefono{width:280px;max-width:calc(100% - 32px);height:540px;border-radius:40px;background:var(--tel);padding:11px;box-shadow:0 0 0 1px var(--li2),0 24px 60px -20px rgba(0,0,0,.6);flex:none}
-.pantalla{width:100%;height:100%;border-radius:30px;overflow:hidden;background:#ECE5DD;color:#111;display:flex;flex-direction:column;font-size:13px;position:relative}
+.telefono{width:280px;max-width:calc(100% - 32px);height:540px;border-radius:40px;background:var(--tel);padding:10px;box-shadow:0 0 0 1px var(--li2),0 20px 48px -24px rgba(16,24,40,.45);flex:none}
+.pantalla{width:100%;height:100%;border-radius:31px;overflow:hidden;background:#ECE5DD;color:#111;display:flex;flex-direction:column;font-size:13px;position:relative}
 .barra-tel{display:flex;justify-content:space-between;padding:10px 18px 6px;font-size:12px;font-weight:600}
-.p-oscura,.p-app{background:#14161B;color:#F4EFE4}
+.p-oscura{background:#14151B;color:#F2F2F5}
 .cab-wa{background:#075E54;color:#fff;padding:8px 12px 10px;display:flex;align-items:center;gap:10px}
-.cab-wa .av{width:34px;height:34px;border-radius:17px;background:#D6B04A;color:#14161B;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.cab-wa .av{width:34px;height:34px;border-radius:17px;background:#1E3A8A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
 .cab-wa small{display:block;font-size:11px;opacity:.85}
 .chat{flex:1;padding:10px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
 .b{max-width:82%;padding:7px 10px 4px;border-radius:10px;line-height:1.35;box-shadow:0 1px 1px rgba(0,0,0,.12);opacity:0;transform:translateY(6px);animation:sale .35s forwards}
@@ -190,64 +247,106 @@ h2 .morado{color:var(--pu)}
 .b.el{align-self:flex-start;background:#fff}
 .b.sis{align-self:center;background:#FFF5C4;font-size:11px;text-align:center}
 @keyframes sale{to{opacity:1;transform:none}}
-.ap-cab{padding:6px 16px 10px}
-.ap-cab small{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#B9B2A4;font-weight:600}
-.ap-cab b{display:block;font-size:22px;letter-spacing:-.02em}
-.ap-cab .sub{display:block;font-size:12px;color:#B9B2A4}
-.ap-lista{padding:0 12px;display:flex;flex-direction:column;gap:7px}
-.ap-cita{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;background:#1E2128;border:1px solid #343946;opacity:0;animation:sale .35s forwards}
+/* Pantallas de la app, como la app de verdad (modo claro) */
+.p-app{background:#F6F7F9;color:#111827}
+.p-app .barra-tel{background:#fff}
+.ap-cab{padding:8px 16px 12px;background:#fff;border-bottom:1px solid #E4E7EB;margin-bottom:10px;position:relative}
+.ap-cab small{font-size:11px;letter-spacing:.02em;color:#5B6472;font-weight:600}
+.ap-cab b{display:block;font-size:20px;letter-spacing:-.02em}
+.ap-cab .sub{display:block;font-size:12px;color:#5B6472}
+.ap-lista{padding:0 12px;display:flex;flex-direction:column;gap:6px}
+.ap-cita{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;background:#E3EBFA;color:#13285F;border-left:3px solid #1E3A8A;opacity:0;animation:sale .35s forwards}
 .ap-cita .h{width:40px;font-weight:700;font-variant-numeric:tabular-nums;flex:none}
-.ap-cita .n{flex:1;min-width:0}
-.ap-cita .n span{display:block;font-size:11px;color:#B9B2A4}
-.ap-cita .c{font-size:10px;font-weight:700;padding:3px 7px;border-radius:999px;background:#3A3420;color:#D6B04A;flex:none}
-.ap-cita .c.rojo{background:#3A2020;color:#F08A7E}
-.ap-cita .c.gris{background:#2A2E37;color:#B9B2A4}
-.ap-cita .c.morado{background:#2B2540;color:#C9B8FF}
-.ap-cita.libre{background:transparent;border-style:dashed;color:#B9B2A4}
-.ap-nav{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px 12px;border-top:1px solid #343946;font-size:10px;color:#B9B2A4;text-align:center}
-.ap-nav .on{color:#D6B04A;font-weight:700}
-.nota-tel{padding:14px 16px;font-size:12px;color:#B9B2A4;line-height:1.45}
+.ap-cita .n{flex:1;min-width:0;font-weight:600}
+.ap-cita .n span{display:block;font-size:11px;font-weight:400;color:#3B4A6B}
+.ap-cita .c{font-size:10px;font-weight:700;padding:3px 7px;border-radius:6px;background:#fff;color:#5B47B8;flex:none}
+.ap-cita .c.rojo{background:#FDECEA;color:#B42318}
+.ap-cita .c.gris{background:#F0F2F5;color:#5B6472}
+.ap-cita .c.morado{background:#fff;color:#5B47B8}
+.ap-cita.libre{background:transparent;border:1px dashed #C9CED6;border-left-width:1px;color:#5B6472}
+.ap-cita.libre .n{font-weight:500}
+.ap-top{display:flex;align-items:center;gap:9px;padding:4px 14px 8px;background:#fff;font-size:14px;font-weight:700;letter-spacing:-.01em}
+.ap-top .rayas{width:16px;height:2px;margin:0 3px;background:#374151;box-shadow:0 -5px 0 #374151,0 5px 0 #374151;border-radius:1px;flex:none}
+.lg{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--lg,#C2410C);color:var(--lgt,#fff);font-size:12px;font-weight:800;flex:none}
+.lg.centro{--lg:#14161B;--lgt:#D6B04A}
+.ap-top + .ap-cab{padding-top:4px}
+.ap-cita.sv1{background:#E2F3E8;color:#14532D;border-left-color:#2E9E5B}.ap-cita.sv1 .n span{color:#2F6B45}
+.ap-cita.sv2{background:#FCEBD9;color:#7A3A06;border-left-color:#D9822B}.ap-cita.sv2 .n span{color:#8A5326}
+.ap-cita.sv3{background:#ECE8FA;color:#3A2C85;border-left-color:#7C66D9}.ap-cita.sv3 .n span{color:#54479A}
+.ap-cita .n em{font-style:normal;color:#5B47B8;margin-left:4px}
+.ap-ley{display:flex;flex-wrap:wrap;gap:4px 10px;padding:10px 16px 0;font-size:10.5px;color:#5B6472}
+.ap-ley i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.ap-ley .ley-ia{color:#5B47B8;font-weight:600}
+.ap-tit{padding:4px 16px 6px;font-size:11px;font-weight:700;color:#5B6472}
+.ini-datos{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 12px 8px}
+.ini-datos .dato{background:#fff;border:1px solid #E4E7EB;border-radius:8px;padding:8px 10px;opacity:0;animation:sale .35s forwards}
+.dato small{display:block;font-size:10.5px;font-weight:600;color:#5B6472}
+.dato b{display:block;font-size:18px;letter-spacing:-.02em}
+.dato span{font-size:10.5px;color:#5B6472}
+.toque{position:absolute;left:10px;top:34px;width:32px;height:32px;border-radius:50%;background:rgba(91,71,184,.3);opacity:0;animation:toca .7s forwards}
+@keyframes toca{0%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+.velo-ap{position:absolute;inset:0;background:rgba(17,24,39,.35);opacity:0;animation:sale .3s forwards}
+.menu-ap{position:absolute;top:0;bottom:0;left:0;width:76%;padding:36px 10px 12px;background:#fff;display:flex;flex-direction:column;gap:1px;box-shadow:4px 0 24px rgba(0,0,0,.14);transform:translateX(-100%);animation:sale .35s ease-out forwards}
+.menu-ap .m-cab{display:flex;align-items:center;gap:9px;padding:6px 8px 12px;margin-bottom:6px;border-bottom:1px solid #E4E7EB;font-size:14px;font-weight:700}
+.menu-ap .op{display:flex;align-items:center;gap:11px;padding:7px 8px;border-radius:8px;font-size:13px;font-weight:600;color:#1F2937}
+.menu-ap .op.on{background:#E3EBFA;color:#1E3A8A}
+.menu-ap .op.de-ia{color:#5B47B8}
+.menu-ap .hueco{height:8px}
+.menu-ap svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nota-tel{padding:12px 16px;font-size:12px;color:#5B6472;line-height:1.45}
 .llamada{flex:1;display:flex;flex-direction:column;align-items:center;padding:22px 16px;gap:10px;text-align:center}
-.llamada .av{width:74px;height:74px;border-radius:37px;background:#2B2540;border:1px solid #A58BFF;color:#C9B8FF;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+.llamada .av{width:74px;height:74px;border-radius:37px;background:#2E2550;border:1px solid #8C78E8;color:#E6E0FC;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
 .llamada .tit{font-size:17px;font-weight:700}
-.llamada .info{font-size:12px;color:#B9B2A4}
+.llamada .info{font-size:12px;color:#A19DAE}
 .onda{display:flex;gap:4px;align-items:center;height:34px}
-.onda span{width:5px;border-radius:3px;background:#A58BFF;animation:onda 1s ease-in-out infinite}
+.onda span{width:5px;border-radius:3px;background:#A88BFA;animation:onda 1s ease-in-out infinite}
 .onda span:nth-child(2){animation-delay:.15s}.onda span:nth-child(3){animation-delay:.3s}.onda span:nth-child(4){animation-delay:.45s}.onda span:nth-child(5){animation-delay:.6s}
 @keyframes onda{0%,100%{height:8px}50%{height:30px}}
 .dicho{width:100%;display:flex;flex-direction:column;gap:6px;text-align:left}
-.dicho p{margin:0;padding:7px 10px;border-radius:10px;background:#1E2128;font-size:12px;line-height:1.35;opacity:0;animation:sale .35s forwards}
-.dicho p b{color:#D6B04A}
-.dicho p.ok{background:#1F2B22;color:#8FD19E}
-.bloqueo{flex:1;background:linear-gradient(160deg,#2A2E37,#14161B);color:#fff;display:flex;flex-direction:column;align-items:center;padding:30px 12px;gap:8px}
+.dicho p{margin:0;padding:7px 10px;border-radius:10px;background:#22232B;font-size:12px;line-height:1.35;opacity:0;animation:sale .35s forwards}
+.dicho p b{color:#B7AAF3}
+.dicho p.ok{background:#173322;color:#8FD9A8}
+.bloqueo{flex:1;background:linear-gradient(160deg,#3A4256,#161922);color:#fff;display:flex;flex-direction:column;align-items:center;padding:30px 12px;gap:8px}
 .bloqueo .reloj{font-size:56px;font-weight:300;letter-spacing:-.02em}
 .bloqueo .fecha{font-size:14px;opacity:.85;margin-bottom:14px}
-.noti{width:100%;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.14);display:flex;gap:10px;opacity:0;animation:sale .4s forwards;text-align:left}
-.noti .ic{width:30px;height:30px;border-radius:8px;background:#D6B04A;color:#14161B;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.noti{width:100%;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.16);display:flex;gap:10px;opacity:0;animation:sale .4s forwards;text-align:left}
+.noti .ic{width:30px;height:30px;border-radius:8px;background:#1E3A8A;color:#fff;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
 .noti b{display:block;font-size:12px}
 .noti span{display:block;font-size:12px;line-height:1.35;opacity:.92}
 .noti small{font-size:10px;opacity:.7}
 .semana{padding:0 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.semana div{padding:8px 6px;border-radius:10px;background:#1E2128;border:1px solid #343946;display:flex;flex-direction:column;gap:5px;min-height:150px}
-.semana .d{font-size:11px;font-weight:700;color:#B9B2A4}
-.semana .e{font-size:10px;padding:4px 5px;border-radius:6px;background:#2A2E37;line-height:1.3}
-.semana .e.f{background:#3A3420;color:#D6B04A;font-weight:700;opacity:0;animation:sale .35s forwards}
-.ficha{padding:0 12px;display:flex;flex-direction:column;gap:7px}
-.ficha .fila{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;background:#1E2128;border:1px solid #343946;font-size:12px;opacity:0;animation:sale .35s forwards}
-.ficha .fila span{color:#B9B2A4;text-align:right}
-.ficha .fila span.hecho{color:#8FD19E}
-.ficha .nota-f{padding:9px 10px;border-radius:10px;background:#3A3420;color:#F0D27A;font-size:12px;line-height:1.4;opacity:0;animation:sale .35s forwards}
-.ficha .nota-f.morado{background:#2B2540;color:#C9B8FF}
-.grafico{margin:4px 12px 12px;padding:12px 10px 8px;border-radius:12px;background:#1E2128;border:1px solid #343946}
+.semana div{padding:8px 6px;border-radius:8px;background:#fff;border:1px solid #E4E7EB;display:flex;flex-direction:column;gap:5px;min-height:150px}
+.semana .d{font-size:11px;font-weight:700;color:#5B6472}
+.semana .e{font-size:10px;padding:4px 5px;border-radius:5px;background:#F0F2F5;color:#3B4252;line-height:1.3}
+.semana .e.f{background:#E3EBFA;color:#13285F;font-weight:700;border-left:2px solid #1E3A8A;opacity:0;animation:sale .35s forwards}
+.ficha{padding:0 12px;display:flex;flex-direction:column;gap:6px}
+/* Correo, newsletter y documentos */
+.correo{padding:0 12px;display:flex;flex-direction:column;gap:7px}
+.mail{background:#fff;border:1px solid #E4E7EB;border-radius:10px;padding:9px 11px;opacity:0;animation:sale .35s forwards}
+.mail b{display:block;font-size:12px}
+.mail .asunto{display:block;font-size:12px;font-weight:600;color:#111827}
+.mail .txt{display:block;font-size:11.5px;color:#3B4A6B;line-height:1.38}
+.mail.de-ia{background:#EFEBFC;border-color:#D9D1F7}.mail.de-ia b{color:#5B47B8}
+.mail.ok{background:#E8F5EC;border-color:#BFE3CA;color:#166534;font-weight:600;font-size:12px}
+.boletin{margin:0 12px 10px;background:#fff;border:1px solid #E4E7EB;border-radius:12px;overflow:hidden;opacity:0;animation:sale .35s forwards}
+.boletin .portada-b{height:64px;background:linear-gradient(135deg,#1E3A8A,#5B47B8);color:#fff;display:flex;align-items:flex-end;padding:10px 12px;font-weight:700;font-size:15px}
+.boletin p{margin:0;padding:10px 12px 4px;font-size:11.5px;color:#3B4A6B;line-height:1.4}
+.boletin .btn-b{display:inline-block;margin:6px 12px 12px;padding:6px 12px;border-radius:7px;background:#1E3A8A;color:#fff;font-size:11px;font-weight:700}
+.ficha .fila{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:8px;background:#fff;border:1px solid #E4E7EB;font-size:12px;font-weight:600;opacity:0;animation:sale .35s forwards}
+.ficha .fila span{color:#5B6472;font-weight:400;text-align:right}
+.ficha .fila span.hecho{color:#15803D;font-weight:600}
+.ficha .nota-f{padding:9px 10px;border-radius:8px;background:#E8EEF9;color:#13285F;font-size:12px;line-height:1.4;opacity:0;animation:sale .35s forwards}
+.ficha .nota-f.morado{background:#ECE8FA;color:#3B2D86}
+.grafico{margin:0 12px 10px;padding:12px 10px 8px;border-radius:8px;background:#fff;border:1px solid #E4E7EB}
 .barras{display:flex;align-items:flex-end;gap:10px;height:110px}
-.barras i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#F0D27A,#D6B04A);transform-origin:bottom;transform:scaleY(0);animation:crece .6s forwards}
-.barras i.ahora{background:linear-gradient(180deg,#C9B8FF,#A58BFF)}
+.barras i{flex:1;border-radius:4px 4px 0 0;background:#C9D5EE;transform-origin:bottom;transform:scaleY(0);animation:crece .6s forwards}
+.barras i.ahora{background:#1E3A8A}
 @keyframes crece{to{transform:scaleY(1)}}
-.ejes{display:flex;gap:10px;margin-top:6px;font-size:10px;color:#B9B2A4;text-align:center}
+.ejes{display:flex;gap:10px;margin-top:6px;font-size:10px;color:#5B6472;text-align:center}
 .ejes span{flex:1}
 
 /* Aparecer al bajar */
-.aparece{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.aparece{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .aparece.visible{opacity:1;transform:none}
 
 /* Esquema que se monta al entrar */
@@ -261,44 +360,32 @@ h2 .morado{color:var(--pu)}
 .esquema .linea{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .8s ease 1s}
 .esquema .linea.l-sale{transition-delay:1.4s}
 .esquema.montado .linea{stroke-dashoffset:0}
-.esquema .pulso{opacity:0;transition:opacity .6s ease 2.3s}
-.esquema.montado .pulso{opacity:1}
 
-/* Frase grande que se ilumina palabra a palabra */
-.frase{height:190vh;position:relative}
-@media (max-width:979px){.frase{height:135vh}}
-.frase .pegado{position:sticky;top:0;height:100vh;display:flex;align-items:center}
-.frase h2{font-size:clamp(42px,7.4vw,96px);line-height:1.03;letter-spacing:-.035em;margin:0;max-width:1040px;font-weight:760}
-.frase .morado{color:var(--pu)}
-.palabra{opacity:.13;transition:opacity .3s linear}
-.palabra.on{opacity:1}
 #servicios{padding-top:24px}
 
 /* Tu negocio: tarjeta que cambia de negocio */
 .quien{display:grid;gap:40px;align-items:center}
 @media (min-width:960px){.quien{grid-template-columns:1fr 1fr;gap:64px}}
 .quien .titulo-seccion{margin-bottom:0}
-.adapta-et{font-family:var(--mono);font-size:12.5px;color:var(--pu);letter-spacing:.06em;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.adapta-et::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pu);animation:latido 2.4s infinite}
-.reserva{background:linear-gradient(180deg,var(--s1),rgba(27,30,37,.6));border:1px solid var(--li);border-radius:22px;padding:18px 22px 20px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(165,139,255,.08)}
+.reserva{background:var(--gr);border-radius:var(--radio);padding:24px 26px 22px}
 .ejemplos{list-style:none;margin:0;padding:0;position:relative;height:168px}
 @media (max-width:520px){.ejemplos{height:200px}}
 .ejemplo{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .ejemplo.activo{opacity:1;transform:none}
-.ejemplo .negocio{font-family:var(--mono);font-size:12px;color:var(--pu2);text-transform:uppercase;letter-spacing:.08em}
+.ejemplo .negocio{font-size:13px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}
 .ejemplo b{font-size:clamp(24px,3vw,30px);letter-spacing:-.02em;line-height:1.15}
 .ejemplo .det{color:var(--mu);font-size:15.5px}
-.ejemplo .via{align-self:flex-start;margin-top:4px;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--acBg);border:1px solid rgba(214,176,74,.3);color:var(--ac)}
-.ejemplo .via.morado{background:var(--puBg);border-color:var(--puLi);color:var(--pu2)}
+.ejemplo .via{align-self:flex-start;margin-top:4px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:6px;background:var(--acBg);color:var(--ac)}
+.ejemplo .via.morado{background:var(--puBg);color:var(--pu)}
 .puntos{display:flex;gap:6px;margin-top:12px}
 .puntos i{width:18px;height:3px;border-radius:2px;background:var(--li2);transition:background .3s,width .3s}
-.puntos i.activo{background:var(--pu);width:30px}
+.puntos i.activo{background:var(--ac);width:30px}
 
 /* Método: los pasos se encienden al bajar */
 .carril{height:2px;border-radius:2px;background:var(--li);margin-bottom:18px;overflow:hidden}
-.carril i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pu),var(--pu2));box-shadow:0 0 10px var(--pu)}
-.paso{opacity:.35;transition:opacity .5s ease,border-color .5s ease}
-.paso.encendido{opacity:1;border-color:var(--puLi)}
+.carril i{display:block;height:100%;width:0;background:var(--ac)}
+.paso{opacity:.4;transition:opacity .5s ease,border-color .5s ease}
+.paso.encendido{opacity:1;border-color:var(--acLi)}
 
 [hidden]{display:none!important}
 
@@ -309,14 +396,13 @@ h2 .morado{color:var(--pu)}
 @media (min-width:980px){.tel-dia{top:max(84px,calc(50vh - 280px));background:none;padding:0}}
 .tel-dia .pantalla{display:none}
 .tel-dia .pantalla.activa{display:flex}
-/* Móvil: el teléfono lo más grande posible sin tapar el texto del paso (según el alto de la pantalla) */
 @media (max-width:979px){.tel-dia .telefono{transform:scale(.82);transform-origin:top center;margin-bottom:-97px}}
 @media (max-width:979px) and (max-height:760px){.tel-dia .telefono{transform:scale(.72);margin-bottom:-151px}}
 @media (max-width:979px) and (max-height:660px){.tel-dia .telefono{transform:scale(.64);margin-bottom:-194px}}
 .horas{display:flex;flex-direction:column}
 .hora{min-height:58vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .45s ease}
 .hora.actual{opacity:1}
-.hora .cuando{font-family:var(--mono);font-size:14px;color:var(--pu);letter-spacing:.04em}
+.hora .cuando{font-size:14px;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}
 .hora h3{font-size:clamp(24px,3.2vw,36px);line-height:1.12;letter-spacing:-.02em;margin:8px 0 10px}
 .hora p{color:var(--mu);font-size:17px;margin:0;max-width:460px}
 @media (min-width:980px){.hora{min-height:70vh}.horas{padding:10vh 0}}
@@ -327,28 +413,26 @@ h2 .morado{color:var(--pu)}
 .planes.abierto{display:grid;animation:entra .6s cubic-bezier(.2,.7,.2,1)}
 @keyframes entra{from{opacity:0;transform:translateY(16px)}}
 @media (min-width:820px){.planes{grid-template-columns:repeat(3,1fr)}}
-.plan{background:var(--s1);border:1px solid var(--li);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px}
-.plan.destacado{border-color:var(--acLi);background:radial-gradient(360px 160px at 50% 0%,var(--acBg),transparent 70%),var(--s1)}
-.plan .tam{font-family:var(--mono);font-size:12.5px;color:var(--ac);letter-spacing:.08em;text-transform:uppercase}
+.plan{background:var(--gr);border:1px solid transparent;border-radius:var(--radio);padding:24px;display:flex;flex-direction:column;gap:8px}
+.plan.destacado{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.plan .tam{font-size:13px;font-weight:700;color:var(--ac);letter-spacing:.06em;text-transform:uppercase}
+.plan .nivel{font-size:17px;font-weight:600;letter-spacing:-.01em}
 .plan .cuanto{color:var(--mu);font-size:14.5px}
-.plan .precio{font-size:44px;font-weight:760;letter-spacing:-.03em;line-height:1.1;margin:6px 0}
+.plan .precio{font-size:42px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:6px 0}
 .plan .precio small{font-size:15px;color:var(--mu);font-weight:500;letter-spacing:0}
 .plan ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:8px}
-.plan li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
-.plan li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border-radius:50%;background:var(--acBg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D6B04A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/10px no-repeat;border:1px solid rgba(214,176,74,.4)}
-.plan .como{margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:12px;color:var(--pu2)}
+.plan li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.plan li::before{content:"";flex:none;width:6px;height:11px;margin:5px 3px 0 5px;border-right:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(45deg)}
+.plan .como{margin-top:auto;padding-top:10px;font-size:13.5px;color:var(--mu)}
 .nota-precios{grid-column:1/-1;color:var(--mu);font-size:14.5px;margin:6px 0 0}
-.nota-precios a{color:var(--ac)}
+.nota-precios a{color:var(--ac);font-weight:600}
 
 /* Tecnología, seguida de "Cómo lo hacemos" */
 section.seguida{padding-top:0}
-@media (min-width:980px){.principios{grid-template-columns:repeat(3,1fr)}}
 
 /* Quiénes somos */
 .nosotros{max-width:820px;margin:0 auto;text-align:center}
-.nosotros .mini{font-family:var(--mono);font-size:12.5px;color:var(--ac);letter-spacing:.08em;text-transform:uppercase}
-.nosotros h2{font-size:clamp(32px,5vw,54px);letter-spacing:-.03em;line-height:1.08}
-.nosotros h2 .morado{color:var(--pu)}
+.nosotros h2{font-size:clamp(36px,6vw,64px);letter-spacing:-.045em;line-height:1.04}
 .nosotros p{color:var(--mu);font-size:clamp(17px,2vw,19px);margin:0 auto 22px;max-width:640px}
 
 /* Preguntas frecuentes */
@@ -356,9 +440,9 @@ section.seguida{padding-top:0}
 .preguntas details{border-bottom:1px solid var(--li)}
 .preguntas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 2px;font-size:clamp(17px,2vw,19px);font-weight:600;letter-spacing:-.01em}
 .preguntas summary::-webkit-details-marker{display:none}
-.preguntas summary::after{content:"";flex:none;width:11px;height:11px;border-right:2px solid var(--pu);border-bottom:2px solid var(--pu);transform:rotate(45deg) translateY(-3px);transition:transform .25s ease}
+.preguntas summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg) translateY(-3px);transition:transform .25s ease}
 .preguntas details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
-.preguntas summary:hover{color:var(--ac2)}
+.preguntas summary:hover{color:var(--ac)}
 .preguntas p{margin:0 0 20px;color:var(--mu);font-size:16.5px;max-width:680px}
 .editando .preguntas details p{display:block}
 
@@ -368,8 +452,8 @@ section.seguida{padding-top:0}
 .opciones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .opcion{position:relative;display:block!important}
 .opcion input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
-.opcion span{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:1px solid var(--li2);background:var(--bg);color:var(--tx);font-size:15px;font-weight:600;transition:border-color .15s,background .15s,color .15s}
-.opcion input:checked + span{border-color:var(--pu);background:var(--puBg);color:var(--pu2)}
+.opcion span{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:8px;border:1px solid var(--li2);background:var(--s1);color:var(--tx);font-size:15px;font-weight:600;transition:border-color .15s,background .15s,color .15s}
+.opcion input:checked + span{border-color:var(--ac);background:var(--acBg);color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
 .opcion input:focus-visible + span{outline:2px solid var(--ac);outline-offset:2px}
 
 /* Mientras se edita (editar.js), todo visible y quieto */
@@ -379,17 +463,15 @@ section.seguida{padding-top:0}
 .editando .tel-dia .pantalla{height:520px;margin-bottom:12px}
 .editando .tel-dia{position:static}
 .editando .planes{display:grid}
-.editando .aparece,.editando .palabra,.editando .paso{opacity:1;transform:none}
+.editando .aparece,.editando .paso{opacity:1;transform:none}
 .editando .ejemplos{height:auto}
 .editando .ejemplo{position:static;opacity:1;transform:none;margin-bottom:18px}
-.editando .frase{height:auto}
-.editando .frase .pegado{position:static;height:auto;padding:80px 0}
 
 /* Pasos */
 .pasos{display:grid;gap:16px;counter-reset:paso}
 @media (min-width:820px){.pasos{grid-template-columns:repeat(4,1fr)}}
-.paso{position:relative;padding:24px;border-radius:var(--radio);background:linear-gradient(180deg,var(--s1),transparent);border:1px solid var(--li)}
-.paso::before{counter-increment:paso;content:"0" counter(paso);font-family:var(--mono);font-size:13px;color:var(--pu);display:block;margin-bottom:14px}
+.paso{position:relative;padding:24px;border-radius:var(--radio);background:var(--gr);border:1px solid transparent}
+.paso::before{counter-increment:paso;content:counter(paso);width:28px;height:28px;border-radius:8px;background:var(--acBg);color:var(--ac);font-size:13.5px;font-weight:700;display:grid;place-items:center;margin-bottom:14px}
 .paso h3{margin:0 0 6px;font-size:17px}
 .paso p{margin:0;color:var(--mu);font-size:15px}
 
@@ -397,34 +479,51 @@ section.seguida{padding-top:0}
 .principios{display:grid;gap:16px}
 @media (min-width:640px){.principios{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:980px){.principios{grid-template-columns:repeat(3,1fr)}}
-.principio{padding:4px 0 0;border-top:1px solid var(--li)}
+.principio{padding:4px 0 0;border-top:2px solid var(--ac)}
 .principio h3{font-size:17px;margin:18px 0 6px}
 .principio p{margin:0;color:var(--mu);font-size:15.5px}
 
+/* Cinta */
+.cinta{overflow:hidden;padding:26px 0;border-top:1px solid var(--li);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.pista{display:flex;width:max-content;animation:cinta 45s linear infinite}
+.pista span{display:inline-flex;align-items:center;gap:12px;padding-right:56px;font-size:16px;font-weight:500;color:var(--mu);white-space:nowrap}
+.pista span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pu)}
+@keyframes cinta{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.pista{animation:none}}
+
 /* Contacto */
-.contacto{text-align:center;border:1px solid rgba(214,176,74,.35);border-radius:28px;padding:48px 20px;background:radial-gradient(500px 240px at 50% 0%,rgba(214,176,74,.14),transparent 70%),radial-gradient(400px 220px at 50% 100%,rgba(165,139,255,.08),transparent 70%),var(--s1)}
+#contacto{background:var(--gr)}
+.contacto{text-align:center;padding:24px 0}
 .contacto h2{margin-top:0}
 .contacto p{color:var(--mu);max-width:560px;margin:0 auto 26px;font-size:17px}
-.correo{font-family:var(--mono);font-size:15px;color:var(--mu);margin-top:16px}
+.correo{font-size:15px;color:var(--mu);margin-top:16px}
+.correo a{color:var(--ac)}
 
-footer{border-top:1px solid var(--li);padding:28px 0 40px;color:var(--mu);font-size:14px}
-footer .fila{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
-footer a{color:var(--mu);text-decoration:none}
-footer a:hover{color:var(--tx)}
+footer{padding:56px 0 40px;font-size:15px}
+.pie{display:grid;gap:32px 24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pie-marca{grid-column:1/-1}
+@media (min-width:820px){.pie{grid-template-columns:2fr 1fr 1fr 1fr}.pie-marca{grid-column:auto}}
+.pie-marca p{margin:14px 0 0;color:var(--mu)}
+.pie-col{display:flex;flex-direction:column;gap:10px}
+.pie-col h4{margin:0 0 4px;font-size:13px;font-weight:500;color:var(--mu)}
+.pie-col a{color:var(--tx);text-decoration:none}
+.pie-col a:hover{color:var(--ac)}
+.pie-abajo{margin-top:44px;color:var(--mu);font-size:14px}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
 
 /* Me interesa */
 .formulario{display:grid;gap:12px;max-width:520px;margin:0 auto;text-align:left}
 @media (min-width:640px){.formulario .dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
 .formulario .dos{display:grid;gap:12px}
-.formulario label{display:grid;gap:6px;font-size:14px;color:var(--mu)}
-.formulario input[type=text],.formulario input[type=tel]{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--li2);border-radius:12px;padding:12px 14px;min-height:48px}
-.formulario input:focus{outline:none;border-color:var(--ac)}
-.formulario .acepto{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
+.formulario label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--mu)}
+.formulario input[type=text],.formulario input[type=tel],.formulario input[type=email]{font:inherit;color:var(--tx);background:var(--s1);border:1px solid var(--li2);border-radius:8px;padding:12px 14px;min-height:48px;font-weight:400}
+.formulario input::placeholder{color:var(--mu);opacity:.7;font-style:italic}
+.formulario input:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px var(--acBg)}
+.formulario .acepto{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400;line-height:1.5}
 .formulario .acepto input{width:18px;height:18px;margin-top:2px;accent-color:var(--ac);flex:none}
 .formulario .acepto a{color:var(--ac)}
-.formulario button{justify-self:center;border:0;cursor:pointer;margin-top:6px;font-family:inherit}
-.formulario button[disabled]{opacity:.6;cursor:default;transform:none}
+.formulario button{justify-self:center;cursor:pointer;margin-top:6px;font-family:inherit}
+.formulario button[disabled]{opacity:.6;cursor:default}
 .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .resultado{min-height:24px;font-size:15px;text-align:center;margin:4px 0 0}
 .resultado.bien{color:var(--ok)}
@@ -434,29 +533,30 @@ footer a:hover{color:var(--tx)}
 .gracias p{margin:0 auto}
 
 @media (prefers-reduced-motion:reduce){
-  .pulso,.etiqueta .punto,.ia,.onda span{animation:none}
+  .pulso,.ia,.onda span{animation:none}
   .pulso{opacity:0}
-  .b,.ap-cita,.dicho p,.noti,.ficha .fila,.ficha .nota-f,.semana .e.f{animation:none;opacity:1;transform:none}
+  .b,.ap-cita,.dicho p,.noti,.ficha .fila,.ficha .nota-f,.semana .e.f,.ini-datos .dato,.velo-ap,.menu-ap{animation:none;opacity:1;transform:none}
+  .toque{display:none}
   .barras i{animation:none;transform:none}
   html{scroll-behavior:auto}
-  .aparece,.palabra,.paso,.esquema .ia,.esquema .nodo,.ejemplo{opacity:1!important;transform:none!important;transition:none!important}
+  .aparece,.paso,.esquema .ia,.esquema .nodo,.ejemplo{opacity:1!important;transform:none!important;transition:none!important}
   .ejemplo:not(.activo){opacity:0!important}
   .esquema .linea{stroke-dasharray:none;stroke-dashoffset:0;transition:none}
-  .frase{height:auto}.frase .pegado{position:static;height:auto;padding:80px 0}
-  .adapta-et::before{animation:none}
   .hora{opacity:1!important}
   .planes.abierto{animation:none}
 }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logoGZ" viewBox="1.03 22.27 304.94 82.85"><path d="M38.720703125 100.9765625Q28.662109375 100.9765625 21.09375 96.435546875Q13.525390625 91.89453125 9.27734375 83.544921875Q5.029296875 75.1953125 5.029296875 63.720703125Q5.029296875 51.953125 9.3994140625 43.5791015625Q13.76953125 35.205078125 21.2890625 30.7373046875Q28.80859375 26.26953125 38.330078125 26.26953125Q44.3359375 26.26953125 49.5361328125 28.02734375Q54.736328125 29.78515625 58.8134765625 33.0322265625Q62.890625 36.279296875 65.5029296875 40.72265625Q68.115234375 45.166015625 68.9453125 50.48828125H55.615234375Q54.736328125 47.55859375 53.1982421875 45.263671875Q51.66015625 42.96875 49.4873046875 41.30859375Q47.314453125 39.6484375 44.5556640625 38.7939453125Q41.796875 37.939453125 38.4765625 37.939453125Q32.6171875 37.939453125 28.0029296875 40.91796875Q23.388671875 43.896484375 20.751953125 49.609375Q18.115234375 55.322265625 18.115234375 63.623046875Q18.115234375 71.826171875 20.751953125 77.5634765625Q23.388671875 83.30078125 28.02734375 86.3037109375Q32.666015625 89.306640625 38.76953125 89.306640625Q44.3359375 89.306640625 48.4130859375 87.158203125Q52.490234375 85.009765625 54.736328125 81.0546875Q56.8359375 77.294921875 56.93359375 72.216796875H40.13671875V61.962890625H69.580078125V70.703125Q69.580078125 80.029296875 65.6005859375 86.8408203125Q61.62109375 93.65234375 54.6630859375 97.314453125Q47.705078125 100.9765625 38.720703125 100.9765625Z M144.2265625 100.0V27.24609375H157.263671875V89.013671875H189.392578125V100.0Z M211.91796875 101.123046875Q206.7421875 101.123046875 202.591796875 99.2431640625Q198.44140625 97.36328125 196.048828125 93.701171875Q193.65625 90.0390625 193.65625 84.66796875Q193.65625 80.029296875 195.3896484375 77.001953125Q197.123046875 73.974609375 200.0771484375 72.16796875Q203.03125 70.361328125 206.7421875 69.43359375Q210.453125 68.505859375 214.45703125 68.115234375Q219.193359375 67.578125 222.171875 67.1875Q225.150390625 66.796875 226.5419921875 65.91796875Q227.93359375 65.0390625 227.93359375 63.18359375V62.939453125Q227.93359375 60.25390625 226.859375 58.3740234375Q225.78515625 56.494140625 223.6611328125 55.4931640625Q221.537109375 54.4921875 218.412109375 54.4921875Q215.23828125 54.4921875 212.9189453125 55.46875Q210.599609375 56.4453125 209.134765625 58.0078125Q207.669921875 59.5703125 206.986328125 61.376953125L195.21875 58.984375Q196.830078125 54.150390625 200.19921875 51.0009765625Q203.568359375 47.8515625 208.2314453125 46.2890625Q212.89453125 44.7265625 218.36328125 44.7265625Q222.220703125 44.7265625 226.1513671875 45.6298828125Q230.08203125 46.533203125 233.353515625 48.681640625Q236.625 50.830078125 238.626953125 54.443359375Q240.62890625 58.056640625 240.62890625 63.525390625V100.0H228.470703125V92.48046875H227.982421875Q226.76171875 94.775390625 224.6376953125 96.7529296875Q222.513671875 98.73046875 219.3642578125 99.9267578125Q216.21484375 101.123046875 211.91796875 101.123046875ZM215.189453125 91.69921875Q219.14453125 91.69921875 222.0009765625 90.13671875Q224.857421875 88.57421875 226.4443359375 86.0107421875Q228.03125 83.447265625 228.03125 80.419921875V73.974609375Q227.396484375 74.462890625 225.9072265625 74.90234375Q224.41796875 75.341796875 222.5869140625 75.68359375Q220.755859375 76.025390625 218.9736328125 76.26953125Q217.19140625 76.513671875 215.970703125 76.66015625Q213.138671875 77.05078125 210.84375 77.9296875Q208.548828125 78.80859375 207.2548828125 80.3955078125Q205.9609375 81.982421875 205.9609375 84.521484375Q205.9609375 86.865234375 207.1572265625 88.4521484375Q208.353515625 90.0390625 210.4287109375 90.869140625Q212.50390625 91.69921875 215.189453125 91.69921875Z M279.4140625 100.9765625Q274.775390625 100.9765625 271.650390625 99.3896484375Q268.525390625 97.802734375 266.669921875 95.556640625Q264.814453125 93.310546875 263.837890625 91.357421875H263.0078125V100.0H250.60546875V27.24609375H263.30078125V54.443359375H263.837890625Q264.814453125 52.490234375 266.62109375 50.244140625Q268.427734375 47.998046875 271.5283203125 46.3623046875Q274.62890625 44.7265625 279.462890625 44.7265625Q285.810546875 44.7265625 290.888671875 47.94921875Q295.966796875 51.171875 298.9697265625 57.4462890625Q301.97265625 63.720703125 301.97265625 72.802734375Q301.97265625 81.787109375 299.04296875 88.0859375Q296.11328125 94.384765625 291.0107421875 97.6806640625Q285.908203125 100.9765625 279.4140625 100.9765625ZM275.99609375 90.52734375Q280.244140625 90.52734375 283.125 88.2080078125Q286.005859375 85.888671875 287.470703125 81.8603515625Q288.935546875 77.83203125 288.935546875 72.75390625Q288.935546875 67.67578125 287.4951171875 63.6962890625Q286.0546875 59.716796875 283.173828125 57.4462890625Q280.29296875 55.17578125 275.99609375 55.17578125Q271.796875 55.17578125 268.916015625 57.373046875Q266.03515625 59.5703125 264.5458984375 63.5009765625Q263.056640625 67.431640625 263.056640625 72.75390625Q263.056640625 78.076171875 264.5458984375 82.080078125Q266.03515625 86.083984375 268.9404296875 88.3056640625Q271.845703125 90.52734375 275.99609375 90.52734375Z" fill="#111111"/><g transform="translate(73.402 27.000)"><path d="M9.000 9.000 L46.000 9.000 M48.627 14.466 L13.373 58.534 M16.000 64.000 L53.000 64.000" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="butt"/><circle cx="9" cy="9" r="9" fill="#111111"/><circle cx="53" cy="9" r="7" fill="none" stroke="#5B47B8" stroke-width="6"/><circle cx="9" cy="64" r="7" fill="none" stroke="#2383E2" stroke-width="6"/><circle cx="53" cy="64" r="10" fill="#16A34A"/></g></symbol></svg>
 <div class="fondo" aria-hidden="true"></div>
 
 <header>
   <div class="contenedor barra">
-    <a class="marca" href="#inicio" aria-label="GZLab, inicio"><span class="logo">GZ</span><span>GZ<b>Lab</b></span></a>
+    <div class="izq">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menuLista"><span></span><span></span><span></span></button>
     <nav aria-label="Principal">
-      <ul>
+      <ul id="menuLista">
         <li><a href="#servicios">Qué hacemos</a></li>
         <li><a href="#para-quien">Para tu negocio</a></li>
         <li><a href="#precios">Precios</a></li>
@@ -464,7 +564,11 @@ footer a:hover{color:var(--tx)}
         <li><a href="#nosotros">Quiénes somos</a></li>
       </ul>
     </nav>
-    <a class="boton secundario" href="#contacto">Me interesa</a>
+    </div>
+    <a class="marca" href="#inicio" aria-label="GZLab, inicio"><svg viewBox="0 0 304.94 82.85" aria-hidden="true"><use href="#logoGZ" width="304.94" height="82.85"/></svg></a>
+    <div class="derecha">
+      <a class="boton primario" href="#contacto">Me interesa</a>
+    </div>
   </div>
 </header>
 
@@ -473,127 +577,114 @@ footer a:hover{color:var(--tx)}
   <div class="portada">
     <div class="contenedor rejilla">
       <div>
-        <span class="etiqueta"><span class="punto"></span>Para negocios con clientes y citas</span>
-        <h1>Todo tu negocio. <span class="dorado">Funcionando solo.</span></h1>
-        <p class="entradilla"><strong>Contesta a tus clientes por WhatsApp y por teléfono, apunta las citas y te avisa de lo importante.</strong> Tú, a lo tuyo.</p>
-        <div class="acciones">
-          <a class="boton primario" href="#servicios">Ver cómo funciona</a>
-          <a class="boton secundario" href="#contacto">Me interesa</a>
-        </div>
+        <h1>Tu negocio<br><span class="pildora"><span class="punto" aria-hidden="true"></span><span class="rota" id="rota"><span>funciona</span></span></span> solo.</h1>
+        <p class="entradilla">Automatización de procesos con IA que se integran a tu entorno de trabajo.</p>
       </div>
 
-      <div class="flujo" role="img" aria-label="Esquema: los mensajes, las llamadas, tus datos y las herramientas que ya usas llegan a la IA, que lo convierte en agenda al día, avisos al móvil, gráficos claros y tareas hechas.">
-        <div class="cab-flujo"><span>tu negocio · en marcha</span><span class="estado">activo</span></div>
+      <div class="flujo" role="img" aria-label="Esquema: mensajería, llamadas, correo, datos y aplicaciones llegan a la IA, que lo convierte en agenda, tareas, gestiones, informes y sincronización.">
         <div class="esquema" id="esquema">
           <svg id="lineas" aria-hidden="true"></svg>
           <div class="col entra">
-            <div class="nodo"><span class="t">WhatsApp</span><span class="e">mensajes</span></div>
-            <div class="nodo"><span class="t">Teléfono</span><span class="e">llamadas</span></div>
-            <div class="nodo"><span class="t">Tus datos</span><span class="e">ventas, citas, cuentas</span></div>
-            <div class="nodo"><span class="t">Lo que ya usas</span><span class="e">correo, hojas, programas</span></div>
+            <div class="nodo" data-k="e0" style="--c:#16A34A"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="tx"><span class="t">Mensajería</span><span class="d">«¿Tienes hueco mañana?»</span></span></div>
+            <div class="nodo" data-k="e1" style="--c:#2383E2"><span class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="tx"><span class="t">Llamadas</span><span class="d">Llamada de un proveedor</span></span></div>
+            <div class="nodo" data-k="e2" style="--c:#D9730D"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="tx"><span class="t">Correo</span><span class="d">Factura nueva de un proveedor</span></span></div>
+            <div class="nodo" data-k="e3" style="--c:#0E9F9A"><span class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="tx"><span class="t">Datos</span><span class="d">Citas y ventas del mes</span></span></div>
+            <div class="nodo" data-k="e4" style="--c:#C14C8A"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="tx"><span class="t">Aplicaciones</span><span class="d">Pedido nuevo en tu tienda online</span></span></div>
           </div>
-          <div class="ia" id="ia"><b>IA</b><span>contesta<br>y apunta</span></div>
+          <div class="ia" id="ia"><b>IA</b><span class="piensa" aria-hidden="true"><i></i><i></i><i></i></span></div>
           <div class="col sale">
-            <div class="nodo"><span class="t">Agenda</span><span class="e">siempre al día</span></div>
-            <div class="nodo"><span class="t">Avisos</span><span class="e">al momento, al móvil</span></div>
-            <div class="nodo"><span class="t">Gráficos</span><span class="e">tus números, claros</span></div>
-            <div class="nodo"><span class="t">Tareas hechas</span><span class="e">sin que tengas que tocarlas</span></div>
+            <div class="nodo" data-k="s0" style="--c:#1E3A8A"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span class="tx"><span class="t">Agenda</span><span class="d">✓ Cita: mañana, 10:00</span></span></div>
+            <div class="nodo" data-k="s1" style="--c:#0F7B6C"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><span class="tx"><span class="t">Tareas</span><span class="d">✓ Recado avisado al móvil</span></span></div>
+            <div class="nodo" data-k="s2" style="--c:#CB912F"><span class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><span class="tx"><span class="t">Gestiones</span><span class="d">✓ Factura archivada</span></span></div>
+            <div class="nodo" data-k="s3" style="--c:#0B6E99"><span class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 17v-3M12 17v-5M16 17v-2"/></svg></span><span class="tx"><span class="t">Informes</span><span class="d">✓ Informe del mes, listo</span></span></div>
+            <div class="nodo" data-k="s4" style="--c:#4D7C0F"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/></svg></span><span class="tx"><span class="t">Sincronización</span><span class="d">✓ Pedido pasado a tu hoja de cálculo</span></span></div>
           </div>
         </div>
-        <div class="pie-flujo"><b>a tu medida</b> · conectamos lo que ya usas y lo adaptamos a tu forma de trabajar</div>
+      </div>
+
+      <div class="conecta">
+        <p>Construido con la mejor tecnología</p>
+        <div class="logos"><span class="logo-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude</span><span class="logo-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>OpenAI</span><span class="logo-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6035 0v24h4.9317V0zm9.8613 0v24h4.9317V0z"/></svg>ElevenLabs</span><span class="logo-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.381-.008.008 5.352 0 11.971V12c0 6.64 5.359 12 12 12 6.64 0 12-5.36 12-12 0-6.641-5.36-12-12-12zm0 20.801c-4.846.015-8.786-3.904-8.801-8.75V12c-.014-4.846 3.904-8.786 8.75-8.801H12c4.847-.014 8.786 3.904 8.801 8.75V12c.015 4.847-3.904 8.786-8.75 8.801H12zm5.44-11.76c0 1.359-1.12 2.479-2.481 2.479-1.366-.007-2.472-1.113-2.479-2.479 0-1.361 1.12-2.481 2.479-2.481 1.361 0 2.481 1.12 2.481 2.481zm0 5.919c0 1.36-1.12 2.48-2.481 2.48-1.367-.008-2.473-1.114-2.479-2.48 0-1.359 1.12-2.479 2.479-2.479 1.361-.001 2.481 1.12 2.481 2.479zm-5.919 0c0 1.36-1.12 2.48-2.479 2.48-1.368-.007-2.475-1.113-2.481-2.48 0-1.359 1.12-2.479 2.481-2.479 1.358-.001 2.479 1.12 2.479 2.479zm0-5.919c0 1.359-1.12 2.479-2.479 2.479-1.367-.007-2.475-1.112-2.481-2.479 0-1.361 1.12-2.481 2.481-2.481 1.358 0 2.479 1.12 2.479 2.481z"/></svg>Twilio</span><span class="logo-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.8 16.8c.45 0 .6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4H9c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c.45 0 .6-.15.6-.6s-.15-.6-.6-.6h-1.2c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H15c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H7.8c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H.6c-.45 0-.6.15-.6.6s.15.6.6.6h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6"/></svg>n8n</span><span class="logo-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>Google Workspace</span><span class="logo-t mas">y muchas más</span></div>
       </div>
     </div>
   </div>
 
-  <!-- FRASE GRANDE: se ilumina palabra a palabra al bajar -->
-  <div class="frase" id="frase">
-    <div class="pegado">
-      <div class="contenedor">
-        <h2>Tú a lo tuyo. <span class="morado">Del resto se encarga la IA.</span></h2>
-      </div>
-    </div>
-  </div>
-
-  <!-- TU HORARIO VUELVE A SER TUYO (27/11) -->
-  <section id="horario">
-    <div class="contenedor">
-      <div class="titulo-seccion aparece">
-        <span class="mini">Tu tiempo</span>
-        <h2>Tu horario vuelve a ser <span class="morado">tuyo</span>.</h2>
-        <p>Se acabó trabajar fuera de horas. Tú cierras. La IA sigue.</p>
-      </div>
-      <div class="dia24 aparece" role="img" aria-label="Tu día: durmiendo, trabajando de 9 a 20 y luego ocio. La IA atiende las 24 horas.">
-        <div class="filas24">
-          <span class="quien">Tú</span>
-          <div class="barra24"><span class="libre" style="width:37.5%">Durmiendo</span><span class="curro" style="width:45.833%">Trabajando</span><span class="libre" style="width:16.667%">Ocio</span></div>
-          <span class="quien de-ia">IA</span>
-          <div class="barra24 de-ia"><span>Atendiendo las 24 horas</span></div>
-          <span></span>
-          <div class="horas24"><span style="left:0">0 h</span><span style="left:37.5%">9</span><span style="left:83.333%">20</span><span style="left:100%">24 h</span></div>
-        </div>
-        <div class="momentos">
-          <div class="momento" style="transition-delay:.3s"><span class="cuando"><b>7:40</b>antes de abrir</span><span class="dice">«¿Tienes hueco hoy por la mañana?»</span><span class="hace">Le da la cita de las 10:30.</span></div>
-          <div class="momento" style="transition-delay:.6s"><span class="cuando"><b>15:10</b>mientras trabajas</span><span class="dice">«¿Me pasas información del servicio?»</span><span class="hace">Se la da al momento, con precio y horarios.</span></div>
-          <div class="momento" style="transition-delay:.9s"><span class="cuando"><b>23:14</b>con todo cerrado</span><span class="dice">«¿Me apuntas el sábado?»</span><span class="hace">Reserva el sábado a las 11:00.</span></div>
-        </div>
-        <div class="ni"><span>Ni de noche</span><span>Ni en el descanso</span><span>Ni en tu día libre</span></div>
-        <p class="remate"><strong>Mañana abres y la agenda ya está hecha.</strong></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICIOS: 4 BLOQUES + A TU MEDIDA, CON EL TELÉFONO -->
+  <!-- QUÉ HACEMOS: FUNCIONES, CON EL TELÉFONO -->
   <section id="servicios">
     <div class="contenedor">
       <div class="titulo-seccion aparece">
-        <span class="mini">Qué hacemos</span>
-        <h2>Cuatro bloques que trabajan juntos.</h2>
-        <p>Se adaptan a cada negocio: eliges los que necesitas.</p>
+        <h2>Tú a lo tuyo. <span class="morado">Del resto se encarga la IA.</span></h2>
+        <p>Funciones que trabajan solas, conectadas con las herramientas que ya usas. Y si necesitas algo más, lo hacemos.</p>
       </div>
       <div class="servicios">
         <div>
+          <p class="toca">Toca cualquier función para verla en marcha →</p>
           <div class="bloques">
-            <article class="bloque">
-              <div class="cab"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div><span class="nombre">Atender</span></div>
-              <h3>Siempre abierto.</h3>
-              <p class="tu-cierras">Tú cierras. La IA sigue.</p>
-              <p>La IA contesta por WhatsApp y por teléfono, con voz natural y a cualquier hora: da, cambia y cancela citas mirando tu agenda real y resuelve las dudas de tus clientes.</p>
-              <div class="chips"><button class="chip" data-k="whatsapp">WhatsApp con IA</button><button class="chip" data-k="telefono">Teléfono con IA</button><button class="chip" data-k="numero">Tu número de siempre</button><button class="chip" data-k="idiomas">Idiomas</button></div>
+            <article class="bloque recep">
+              <div class="cab"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div><span class="nombre">Recepcionista</span></div>
+              <h3>Atiende a tus clientes. Siempre.</h3>
+              <p>Responde por WhatsApp, por teléfono con voz natural y por correo. Da, cambia y anula citas en tu agenda o en tu calendario, manda recordatorios, toma recados y te avisa de lo importante. En cualquier idioma y a cualquier hora.</p>
+              <div class="chips"><button class="chip" data-k="whatsapp">WhatsApp</button><button class="chip" data-k="telefono">Llamadas</button><button class="chip" data-k="correo">Correo</button><button class="chip" data-k="calendario">Agenda y calendario</button><button class="chip" data-k="recordatorios">Recordatorios</button><button class="chip" data-k="avisos">Recados y avisos</button><button class="chip" data-k="idiomas">Idiomas</button></div>
+              <div class="horario-recep">
+                <h4>Tu horario vuelve a ser <span class="acento">tuyo</span>.</h4>
+                <p>Se acabó trabajar fuera de horas. Tú cierras. La IA sigue.</p>
+        <div class="dia24 aparece" role="img" aria-label="Tu día: durmiendo, trabajando de 9 a 20 y luego ocio. La IA atiende las 24 horas.">
+          <div class="filas24">
+            <span class="quien">Tú</span>
+            <div class="barra24"><span class="libre" style="width:37.5%">Durmiendo</span><span class="curro" style="width:45.833%">Trabajando</span><span class="libre" style="width:16.667%">Ocio</span></div>
+            <span class="quien de-ia">IA</span>
+            <div class="barra24 de-ia"><span>Atendiendo las 24 horas</span></div>
+            <span></span>
+            <div class="horas24"><span style="left:0">0 h</span><span style="left:37.5%">9</span><span style="left:83.333%">20</span><span style="left:100%">24 h</span></div>
+          </div>
+          <div class="momentos">
+            <div class="momento" style="transition-delay:.3s"><span class="cuando"><b>7:40</b>antes de abrir</span><span class="dice">«¿Tienes hueco hoy por la mañana?»</span><span class="hace">Le da la cita de las 10:30.</span></div>
+            <div class="momento" style="transition-delay:.6s"><span class="cuando"><b>15:10</b>mientras trabajas</span><span class="dice">«¿Me pasas información del servicio?»</span><span class="hace">Se la da al momento, con precio y horarios.</span></div>
+            <div class="momento" style="transition-delay:.9s"><span class="cuando"><b>23:14</b>con todo cerrado</span><span class="dice">«¿Me apuntas el sábado?»</span><span class="hace">Reserva el sábado a las 11:00.</span></div>
+          </div>
+          <div class="ni"><span>Ni de noche</span><span>Ni en el descanso</span><span>Ni en tu día libre</span></div>
+          <p class="remate"><strong>Mañana abres y la agenda ya está hecha.</strong></p>
+        </div>
+              </div>
             </article>
-            <article class="bloque">
-              <div class="cab"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></div><span class="nombre">Organizar</span></div>
-              <h3>Todo en su sitio.</h3>
-              <p>Agenda, clientes y conversaciones en una app sencilla para el móvil o la tablet. Sin dobles reservas, sin papeles.</p>
-              <div class="chips"><button class="chip" data-k="agenda">Agenda</button><button class="chip" data-k="profesionales">Agenda por profesional</button><button class="chip" data-k="fichas">Fichas de clientes</button><button class="chip" data-k="conversaciones">Conversaciones</button><button class="chip" data-k="ausencias">Ausencias y cancelaciones</button><button class="chip" data-k="fijas">Citas fijas</button></div>
+            <article class="bloque app">
+              <div class="cab"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><span class="nombre">App personalizada</span></div>
+              <h3>Todo tu negocio, en tu móvil.</h3>
+              <p>Una app hecha para tu negocio, con tu logo y tu nombre: agenda, fichas de clientes, conversaciones y números, en el móvil, la tablet o el ordenador. Lo que cambias tú, la IA lo ve al momento.</p>
+              <div class="chips"><button class="chip" data-k="app">App personalizada</button><button class="chip" data-k="agenda">Agenda</button><button class="chip" data-k="profesionales">Agenda por profesional</button><button class="chip" data-k="fichas">Fichas de clientes</button><button class="chip" data-k="conversaciones">Conversaciones</button><button class="chip" data-k="fijas">Citas fijas</button><button class="chip" data-k="ausencias">Ausencias y cancelaciones</button></div>
             </article>
-            <article class="bloque">
-              <div class="cab"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div><span class="nombre">Cuidar</span></div>
-              <h3>Que vuelvan.</h3>
-              <p>Recordatorios antes de cada cita, reseñas, campañas y bonos. Menos huecos vacíos y clientes que se sienten atendidos.</p>
-              <div class="chips"><button class="chip" data-k="recordatorios">Recordatorios</button><button class="chip" data-k="resenas">Reseñas en Google</button><button class="chip" data-k="campanas">Campañas por WhatsApp</button><button class="chip" data-k="bonos">Bonos mensuales</button></div>
+            <article class="bloque mkt">
+              <div class="cab"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></div><span class="nombre">Marketing</span></div>
+              <h3>Llega a tus clientes.</h3>
+              <p>Reseñas en Google, campañas por WhatsApp, newsletters por correo y bonos mensuales, preparados y enviados solos.</p>
+              <div class="chips"><button class="chip" data-k="resenas">Reseñas en Google</button><button class="chip" data-k="campanas">Campañas por WhatsApp</button><button class="chip" data-k="newsletter">Newsletter</button><button class="chip" data-k="bonos">Bonos mensuales</button></div>
             </article>
-            <article class="bloque">
-              <div class="cab"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><span class="nombre">Controlar</span></div>
-              <h3>Tus números, claros.</h3>
-              <p>Te enteras al momento de lo importante, cada día sabes cómo viene el siguiente y ves cómo va tu negocio en gráficos sencillos.</p>
-              <div class="chips"><button class="chip" data-k="avisos">Avisos al móvil</button><button class="chip" data-k="resumen">Resumen del día</button><button class="chip" data-k="graficos">Resultados en gráficos</button></div>
+            <article class="bloque inf">
+              <div class="cab"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 17v-3M12 17v-5M16 17v-2"/></svg></div><span class="nombre">Informes y documentos</span></div>
+              <h3>Lo que hay que preparar, preparado.</h3>
+              <p>Informes, resúmenes, gráficos y documentos que se hacen solos con los datos de tu negocio: el resumen del día en tu móvil, los números del mes de un vistazo y lo que tú necesites.</p>
+              <div class="chips"><button class="chip" data-k="resumen">Resumen del día</button><button class="chip" data-k="graficos">Resultados en gráficos</button><button class="chip" data-k="informes">Informes</button><button class="chip" data-k="documentos">Documentos</button></div>
+            </article>
+            <article class="bloque con">
+              <div class="cab"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><span class="nombre">Conexiones</span></div>
+              <h3>Tus herramientas, trabajando juntas.</h3>
+              <p>Conectamos los servicios que ya usas para que lo que entra por un sitio llegue solo a donde tiene que llegar: un correo a tu hoja de cálculo, un pedido a tu proveedor, una cita a tu calendario.</p>
+              <div class="marcas"><span>WhatsApp</span><span>Gmail</span><span>Outlook</span><span>Google Calendar</span><span>Google Sheets</span><span>Excel</span><span>y muchas más</span></div>
+              <div class="chips"><button class="chip" data-k="medida">Procesos a medida</button></div>
             </article>
             <article class="bloque medida">
               <div class="cab"><div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><span class="nombre">A tu medida</span></div>
               <h3>¿Necesitas algo distinto?</h3>
-              <p>Conectamos las herramientas que ya usas y diseñamos procesos a medida. Si una tarea se repite cada día, casi siempre se puede automatizar.</p>
-              <div class="chips"><button class="chip" data-k="medida">Procesos a medida</button></div>
+              <p>Si una tarea se repite cada día, casi siempre se puede automatizar.</p>
+              <a class="boton primario" href="#contacto">Me interesa</a>
             </article>
           </div>
-          <p class="toca">Toca cualquier servicio para verlo en marcha →</p>
         </div>
 
         <!-- TELÉFONO: una vista por servicio -->
         <div class="muestra" id="muestra" aria-live="polite">
-          <div class="cab-card"><span>vista previa</span><span class="vivo">en marcha</span></div>
-
           <div class="vista" data-k="whatsapp">
-            <div class="que"><h3>WhatsApp con IA</h3><p>Contesta al momento, a cualquier hora, y reserva mirando tu agenda real.</p></div>
+            <div class="que"><h3>WhatsApp</h3><p>Contesta al momento, a cualquier hora, y reserva mirando tu agenda real.</p></div>
             <div class="telefono"><div class="pantalla" data-paso=".9"><div class="cab-wa"><span class="av">N</span><span><b>Estudio Nova</b><small>en línea</small></span></div>
               <div class="chat">
                 <div class="b yo" data-d>Hola! Tenéis hueco mañana por la tarde para una manicura?<i>23:14</i></div>
@@ -606,7 +697,7 @@ footer a:hover{color:var(--tx)}
           </div>
 
           <div class="vista" data-k="telefono">
-            <div class="que"><h3>Teléfono con IA</h3><p>Coge las llamadas con voz natural cuando tú no puedes.</p></div>
+            <div class="que"><h3>Llamadas</h3><p>Coge las llamadas con voz natural cuando tú no puedes.</p></div>
             <div class="telefono"><div class="pantalla p-oscura" data-paso="1.1"><div class="barra-tel"><span>11:06</span><span>●●● 5G ▮</span></div>
               <div class="llamada"><span class="av">IA</span><span class="tit">La IA está atendiendo</span><span class="info">Llamada · 01:12</span>
                 <div class="onda"><span></span><span></span><span></span><span></span><span></span></div>
@@ -615,19 +706,6 @@ footer a:hover{color:var(--tx)}
                   <p data-d><b>IA:</b> Claro. El sábado tengo a las diez y a las once y media. ¿Cuál prefieres?</p>
                   <p data-d><b>Cliente:</b> A las diez. Corte y peinado.</p>
                   <p data-d><b>IA:</b> Perfecto, Jordi: corte y peinado el sábado a las diez. ¡Te esperamos!</p>
-                </div></div></div></div>
-          </div>
-
-          <div class="vista" data-k="numero">
-            <div class="que"><h3>Tu número de siempre</h3><p>Tus clientes llaman al número que ya conocen. Si no lo coges, contesta la IA.</p></div>
-            <div class="telefono"><div class="pantalla p-oscura" data-paso="1"><div class="barra-tel"><span>12:40</span><span>●●● 5G ▮</span></div>
-              <div class="llamada"><span class="av">IA</span><span class="tit">977 12 34 56</span><span class="info">Estudio Nova · tu número de siempre</span>
-                <div class="onda"><span></span><span></span><span></span><span></span><span></span></div>
-                <div class="dicho">
-                  <p data-d>Suena tu teléfono… estás con un cliente.</p>
-                  <p data-d>Al tercer tono, la IA coge la llamada.</p>
-                  <p data-d><b>IA:</b> Estudio Nova, ¿dígame?</p>
-                  <p class="ok" data-d>Cita apuntada en tu agenda ✅</p>
                 </div></div></div></div>
           </div>
 
@@ -642,10 +720,28 @@ footer a:hover{color:var(--tx)}
               </div></div></div>
           </div>
 
+          <div class="vista" data-k="app">
+            <div class="que"><h3>App personalizada</h3><p>Con el logo y el nombre del negocio. Todo en un solo menú.</p></div>
+            <div class="telefono"><div class="pantalla p-app" data-paso=".35"><div class="barra-tel"><span>09:41</span><span>●●● 5G ▮</span></div>
+              <div class="ap-top"><i class="rayas"></i><span class="lg">N</span>Estudio Nova</div>
+              <div class="ap-cab"><small>Inicio</small><b>Viernes, 4 de diciembre</b><span class="sub">Abierto hasta las 20:00</span></div>
+              <div class="ini-datos"><div class="dato" data-d><small>Citas</small><b>9</b><span>6 la IA · 3 manuales</span></div><div class="dato" data-d><small>Ingresos previstos</small><b>385 €</b><span>▲ 12 % más</span></div></div>
+              <div class="ap-tit">Citas de hoy</div>
+              <div class="ap-lista">
+                <div class="ap-cita" data-d><span class="h">10:00</span><span class="n">Núria Puig<em>✦</em><span>Corte y peinado</span></span></div>
+                <div class="ap-cita sv2" data-d><span class="h">11:30</span><span class="n">Laura Font<em>✦</em><span>Manicura</span></span></div>
+                <div class="ap-cita sv3" data-d><span class="h">12:15</span><span class="n">Pau Vidal<span>Masaje 60 min</span></span><span class="c">Fija</span></div>
+              </div>
+              <span class="toque" data-d></span>
+              <div class="velo-ap" data-d></div>
+              <div class="menu-ap" data-d><div class="m-cab"><span class="lg">N</span>Estudio Nova</div><span class="op on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</span><span class="op"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</span><span class="op"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>Clientes</span><span class="op"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chats</span><span class="op"><svg viewBox="0 0 24 24"><path d="M5 20v-8M11 20V5M17 20V9M3 20h18"/></svg>Números</span><i class="hueco"></i><span class="op"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Equipo</span><span class="op"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M10 13l4 4M14 13l-4 4"/></svg>Ausencias</span><span class="op"><svg viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Servicios</span><span class="op de-ia"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>IA</span><span class="op"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Ajustes</span></div></div></div>
+          </div>
+
           <div class="vista" data-k="agenda">
             <div class="que"><h3>Agenda</h3><p>Todas las citas en un sitio, entren por donde entren. Sin dobles reservas.</p></div>
             <div class="telefono"><div class="pantalla p-app" data-paso=".3"><div class="barra-tel"><span>09:58</span><span>●●● 5G ▮</span></div>
-              <div class="ap-cab"><small>Estudio Nova</small><b>Hoy, viernes</b></div>
+              <div class="ap-top"><i class="rayas"></i><span class="lg">N</span>Estudio Nova</div>
+              <div class="ap-cab"><small>Agenda</small><b>Hoy, viernes</b></div>
               <div class="ap-lista">
                 <div class="ap-cita" data-d><span class="h">10:00</span><span class="n">Núria Puig<span>Corte y peinado · Ana</span></span></div>
                 <div class="ap-cita" data-d><span class="h">10:45</span><span class="n">Marc Serra<span>Corte</span></span><span class="c">WhatsApp</span></div>
@@ -653,26 +749,26 @@ footer a:hover{color:var(--tx)}
                 <div class="ap-cita" data-d><span class="h">11:30</span><span class="n">Laura Font<span>Manicura</span></span><span class="c">Teléfono</span></div>
                 <div class="ap-cita" data-d><span class="h">12:15</span><span class="n">Pau Vidal<span>Masaje 60 min</span></span><span class="c">Fija</span></div>
                 <div class="ap-cita" data-d><span class="h">13:30</span><span class="n">Sergi Mas<span>Tinte · Marta</span></span></div>
-              </div>
-              <div class="ap-nav"><span class="on">Agenda</span><span>Clientes</span><span>Chats</span><span>Ajustes</span></div></div></div>
+              </div></div></div>
           </div>
 
           <div class="vista" data-k="profesionales">
             <div class="que"><h3>Agenda por profesional</h3><p>Cada persona del equipo con su agenda. El cliente puede pedir con quién.</p></div>
             <div class="telefono"><div class="pantalla p-app" data-paso=".35"><div class="barra-tel"><span>09:58</span><span>●●● 5G ▮</span></div>
-              <div class="ap-cab"><small>Estudio Nova</small><b>Hoy, viernes</b></div>
+              <div class="ap-top"><i class="rayas"></i><span class="lg">N</span>Estudio Nova</div>
+              <div class="ap-cab"><small>Agenda</small><b>Hoy, viernes</b></div>
               <div class="semana">
                 <div><span class="d">Ana</span><span class="e f" data-d>10:00 Núria</span><span class="e f" data-d>11:30 Laura</span><span class="e f" data-d>17:00 Carla</span></div>
                 <div><span class="d">Marta</span><span class="e f" data-d>10:45 Marc</span><span class="e f" data-d>13:30 Sergi</span></div>
                 <div><span class="d">Joan</span><span class="e f" data-d>12:15 Pau</span><span class="e f" data-d>16:30 Pol</span><span class="e f" data-d>18:00 Jordi</span></div>
               </div>
-              <div class="nota-tel">Laura pidió con Ana: la IA solo le ofreció las horas libres de Ana.</div>
-              <div class="ap-nav"><span class="on">Agenda</span><span>Clientes</span><span>Chats</span><span>Ajustes</span></div></div></div>
+              <div class="nota-tel">Laura pidió con Ana: la IA solo le ofreció las horas libres de Ana.</div></div></div>
           </div>
 
           <div class="vista" data-k="fichas">
             <div class="que"><h3>Fichas de clientes</h3><p>Historial, preferencias y notas de cada cliente. La IA los reconoce.</p></div>
             <div class="telefono"><div class="pantalla p-app" data-paso=".4"><div class="barra-tel"><span>12:20</span><span>●●● 5G ▮</span></div>
+              <div class="ap-top"><i class="rayas"></i><span class="lg">N</span>Estudio Nova</div>
               <div class="ap-cab"><small>Ficha de cliente</small><b>Laura Font</b><span class="sub">Cliente desde marzo · 14 visitas</span></div>
               <div class="ficha">
                 <div class="fila" data-d>Servicio habitual<span>Manicura · cada 3 semanas</span></div>
@@ -680,47 +776,46 @@ footer a:hover{color:var(--tx)}
                 <div class="fila" data-d>Próxima cita<span>Sáb 17:30 · Manicura</span></div>
                 <div class="fila" data-d>Ausencias<span>0</span></div>
                 <div class="nota-f" data-d>Nota: prefiere tonos nude y forma almendra.</div>
-              </div>
-              <div class="ap-nav"><span>Agenda</span><span class="on">Clientes</span><span>Chats</span><span>Ajustes</span></div></div></div>
+              </div></div></div>
           </div>
 
           <div class="vista" data-k="conversaciones">
             <div class="que"><h3>Conversaciones</h3><p>Todo lo que la IA ha hablado con tus clientes, por WhatsApp y por teléfono.</p></div>
             <div class="telefono"><div class="pantalla p-app" data-paso=".4"><div class="barra-tel"><span>12:20</span><span>●●● 5G ▮</span></div>
+              <div class="ap-top"><i class="rayas"></i><span class="lg">N</span>Estudio Nova</div>
               <div class="ap-cab"><small>Conversaciones</small><b>Hoy</b></div>
               <div class="ap-lista">
                 <div class="ap-cita" data-d><span class="h">23:15</span><span class="n">Laura Font<span>Cita reservada · sábado 17:30</span></span><span class="c">WhatsApp</span></div>
                 <div class="ap-cita" data-d><span class="h">11:06</span><span class="n">Jordi Puig<span>Llamada · 1 min 12 s · cita reservada</span></span><span class="c morado">Llamada</span></div>
                 <div class="ap-cita" data-d><span class="h">10:41</span><span class="n">Carla Ros<span>Cita cambiada al miércoles 12:00</span></span><span class="c">WhatsApp</span></div>
                 <div class="ap-cita" data-d><span class="h">09:12</span><span class="n">Proveedor<span>Recado para ti</span></span><span class="c morado">Llamada</span></div>
-              </div>
-              <div class="ap-nav"><span>Agenda</span><span>Clientes</span><span class="on">Chats</span><span>Ajustes</span></div></div></div>
+              </div></div></div>
           </div>
 
           <div class="vista" data-k="ausencias">
             <div class="que"><h3>Ausencias y cancelaciones</h3><p>Quién no vino y quién canceló, apuntado solo y contado en su ficha.</p></div>
             <div class="telefono"><div class="pantalla p-app" data-paso=".7"><div class="barra-tel"><span>13:05</span><span>●●● 5G ▮</span></div>
-              <div class="ap-cab"><small>Estudio Nova</small><b>Hoy, viernes</b></div>
+              <div class="ap-top"><i class="rayas"></i><span class="lg">N</span>Estudio Nova</div>
+              <div class="ap-cab"><small>Agenda</small><b>Hoy, viernes</b></div>
               <div class="ap-lista">
                 <div class="ap-cita" data-d><span class="h">12:15</span><span class="n">Pau Vidal<span>Masaje 60 min</span></span><span class="c rojo">Ausencia</span></div>
                 <div class="ap-cita" data-d><span class="h">13:30</span><span class="n">Sergi Mas<span>Tinte · cancelada por el cliente</span></span><span class="c gris">Cancelada</span></div>
                 <div class="ap-cita" data-d><span class="h">13:30</span><span class="n">Sergi Mas<span>Recuperada: era un error</span></span><span class="c">Recuperada</span></div>
               </div>
-              <div class="nota-tel">Cada ausencia queda contada en la ficha del cliente.</div>
-              <div class="ap-nav"><span class="on">Agenda</span><span>Clientes</span><span>Chats</span><span>Ajustes</span></div></div></div>
+              <div class="nota-tel">Cada ausencia queda contada en la ficha del cliente.</div></div></div>
           </div>
 
           <div class="vista" data-k="fijas">
             <div class="que"><h3>Citas fijas</h3><p>Los clientes de siempre, con su hueco reservado sin que nadie lo apunte.</p></div>
             <div class="telefono"><div class="pantalla p-app" data-paso=".8"><div class="barra-tel"><span>09:58</span><span>●●● 5G ▮</span></div>
+              <div class="ap-top"><i class="rayas"></i><span class="lg">N</span>Estudio Nova</div>
               <div class="ap-cab"><small>Pau Vidal · cita fija</small><b>Cada 2 semanas</b><span class="sub">Martes a las 18:00 · Masaje 60 min</span></div>
               <div class="semana">
                 <div><span class="d">Mar 24</span><span class="e">17:00 Marc</span><span class="e f" data-d>18:00 Pau · fija</span><span class="e">19:00 Sergi</span></div>
                 <div><span class="d">Mar 1 dic</span><span class="e">17:30 Jordi</span><span class="e">18:30 Carla</span></div>
                 <div><span class="d">Mar 8 dic</span><span class="e">16:30 Pol</span><span class="e f" data-d>18:00 Pau · fija</span></div>
               </div>
-              <div class="nota-tel">Se apunta sola, con la antelación que tú decidas. Si algún martes cierras o ya está ocupado, te avisa.</div>
-              <div class="ap-nav"><span class="on">Agenda</span><span>Clientes</span><span>Chats</span><span>Ajustes</span></div></div></div>
+              <div class="nota-tel">Se apunta sola, con la antelación que tú decidas. Si algún martes cierras o ya está ocupado, te avisa.</div></div></div>
           </div>
 
           <div class="vista" data-k="recordatorios">
@@ -760,18 +855,54 @@ footer a:hover{color:var(--tx)}
           <div class="vista" data-k="bonos">
             <div class="que"><h3>Bonos mensuales</h3><p>Clientes con cuota al mes y su hueco fijo. Ves quién está al día.</p></div>
             <div class="telefono"><div class="pantalla p-app" data-paso=".4"><div class="barra-tel"><span>09:30</span><span>●●● 5G ▮</span></div>
+              <div class="ap-top"><i class="rayas"></i><span class="lg">N</span>Estudio Nova</div>
               <div class="ap-cab"><small>Bonos mensuales</small><b>12 clientes</b><span class="sub">Cuota mensual · hueco fijo reservado</span></div>
               <div class="ficha">
                 <div class="fila" data-d>Pau Vidal<span>Martes 18:00 · al día</span></div>
                 <div class="fila" data-d>Núria Puig<span>Sábado 10:00 · al día</span></div>
                 <div class="fila" data-d>Carla Ros<span>Jueves 19:00 · pendiente</span></div>
                 <div class="nota-f" data-d>Este mes: 11 cuotas cobradas, 1 pendiente.</div>
+              </div></div></div>
+          </div>
+
+          <div class="vista" data-k="correo">
+            <div class="que"><h3>Correo</h3><p>Responde los correos de tus clientes y apunta lo que piden.</p></div>
+            <div class="telefono"><div class="pantalla p-app" data-paso=".7"><div class="barra-tel"><span>10:12</span><span>●●● 5G ▮</span></div>
+              <div class="ap-cab"><small>Correo · Estudio Nova</small><b>Bandeja de entrada</b></div>
+              <div class="correo">
+                <div class="mail" data-d><b>Marta Vidal</b><span class="asunto">Cita para el jueves</span><span class="txt">Hola, ¿tenéis hueco el jueves por la tarde para un tinte?</span></div>
+                <div class="mail de-ia" data-d><b>Respondido por la IA · 10:12</b><span class="txt">Hola, Marta. El jueves tengo a las 16:30 y a las 18:00. ¿Cuál te va mejor?</span></div>
+                <div class="mail" data-d><b>Marta Vidal</b><span class="txt">Las 18:00, gracias.</span></div>
+                <div class="mail ok" data-d>✓ Cita apuntada: jueves, 18:00 · Tinte</div>
+              </div></div></div>
+          </div>
+
+          <div class="vista" data-k="calendario">
+            <div class="que"><h3>Agenda y calendario</h3><p>Mira tu calendario antes de dar hora y apunta la cita ahí mismo.</p></div>
+            <div class="telefono"><div class="pantalla p-app" data-paso=".5"><div class="barra-tel"><span>18:05</span><span>●●● 5G ▮</span></div>
+              <div class="ap-cab"><small>Tu calendario</small><b>Jueves, 12</b></div>
+              <div class="ap-lista">
+                <div class="ap-cita" data-d style="background:#F0F2F5;color:#3B4252;border-left-color:#8A93A3"><span class="h">10:00</span><span class="n">Reunión con proveedor<span>Tu calendario de siempre</span></span></div>
+                <div class="ap-cita" data-d><span class="h">12:30</span><span class="n">Núria Puig<span>Corte y peinado</span></span></div>
+                <div class="ap-cita libre" data-d><span class="h">16:30</span><span class="n">Libre</span></div>
+                <div class="ap-cita" data-d><span class="h">18:00</span><span class="n">Marta Vidal<span>Tinte · pedida por correo</span></span><span class="c morado">IA</span></div>
               </div>
-              <div class="ap-nav"><span>Agenda</span><span class="on">Clientes</span><span>Chats</span><span>Ajustes</span></div></div></div>
+              <div class="nota-tel" data-d>Lo que apuntas tú y lo que apunta la IA, en el mismo calendario.</div></div></div>
+          </div>
+
+          <div class="vista" data-k="newsletter">
+            <div class="que"><h3>Newsletter</h3><p>Tus novedades, preparadas y enviadas a tus clientes por correo.</p></div>
+            <div class="telefono"><div class="pantalla p-app" data-paso=".6"><div class="barra-tel"><span>10:00</span><span>●●● 5G ▮</span></div>
+              <div class="ap-cab"><small>Newsletter · diciembre</small><b>Enviada a 248 clientes</b></div>
+              <div class="boletin" data-d><div class="portada-b">Novedades de diciembre</div><p>Este mes abrimos también los lunes por la tarde y estrenamos tratamiento facial. Reserva tu hora para las fiestas.</p><span class="btn-b">Reservar</span></div>
+              <div class="ficha">
+                <div class="fila" data-d>Abiertos<span>61 %</span></div>
+                <div class="fila" data-d>Citas desde el correo<span>14</span></div>
+              </div></div></div>
           </div>
 
           <div class="vista" data-k="avisos">
-            <div class="que"><h3>Avisos al móvil</h3><p>Te enteras al momento de cada cita, cambio o recado.</p></div>
+            <div class="que"><h3>Recados y avisos</h3><p>Te enteras al momento de cada cita, cambio o recado.</p></div>
             <div class="telefono"><div class="pantalla" data-paso="1"><div class="bloqueo"><div class="reloj">17:42</div><div class="fecha">viernes, 20 de noviembre</div>
               <div class="noti" data-d><span class="ic">N</span><span><b>Nueva cita <small>· ahora</small></b><span>Laura Font · sábado 17:30 · Manicura (por WhatsApp)</span></span></div>
               <div class="noti" data-d><span class="ic">N</span><span><b>Cita cambiada <small>· ahora</small></b><span>Carla Ros pasa del martes 11:30 al miércoles 12:00</span></span></div>
@@ -789,6 +920,7 @@ footer a:hover{color:var(--tx)}
           <div class="vista" data-k="graficos">
             <div class="que"><h3>Resultados en gráficos</h3><p>Cómo va tu negocio, de un vistazo y sin hojas de cálculo.</p></div>
             <div class="telefono"><div class="pantalla p-app" data-paso=".25"><div class="barra-tel"><span>21:10</span><span>●●● 5G ▮</span></div>
+              <div class="ap-top"><i class="rayas"></i><span class="lg">N</span>Estudio Nova</div>
               <div class="ap-cab"><small>Resultados · noviembre</small><b>312 citas</b><span class="sub">18 % más que en octubre</span></div>
               <div class="grafico">
                 <div class="barras"><i data-d style="height:58%"></i><i data-d style="height:70%"></i><i data-d style="height:64%"></i><i data-d style="height:82%"></i><i class="ahora" data-d style="height:95%"></i></div>
@@ -798,13 +930,40 @@ footer a:hover{color:var(--tx)}
                 <div class="fila" data-d>Por WhatsApp<span>46 %</span></div>
                 <div class="fila" data-d>Por teléfono<span>21 %</span></div>
                 <div class="fila" data-d>Huecos vacíos<span>6 %</span></div>
-              </div>
-              <div class="ap-nav"><span>Agenda</span><span>Clientes</span><span class="on">Números</span><span>Ajustes</span></div></div></div>
+              </div></div></div>
+          </div>
+
+          <div class="vista" data-k="informes">
+            <div class="que"><h3>Informes</h3><p>Cada mes, el informe de tu negocio hecho solo, en tu correo.</p></div>
+            <div class="telefono"><div class="pantalla p-app" data-paso=".45"><div class="barra-tel"><span>08:00</span><span>●●● 5G ▮</span></div>
+              <div class="ap-cab"><small>Informe · noviembre</small><b>Informe mensual</b><span class="sub">Hecho solo el día 1 · PDF</span></div>
+              <div class="ficha">
+                <div class="fila" data-d>Citas<span>312</span></div>
+                <div class="fila" data-d>Clientes nuevos<span>37</span></div>
+                <div class="fila" data-d>Servicio más pedido<span>Manicura</span></div>
+                <div class="fila" data-d>Ausencias<span>2 %</span></div>
+                <div class="nota-f" data-d>Enviado a tu correo y guardado en tu carpeta.</div>
+              </div></div></div>
+          </div>
+
+          <div class="vista" data-k="documentos">
+            <div class="que"><h3>Documentos</h3><p>Facturas, presupuestos y documentos con tus datos, hechos solos.</p></div>
+            <div class="telefono"><div class="pantalla p-app" data-paso=".5"><div class="barra-tel"><span>19:30</span><span>●●● 5G ▮</span></div>
+              <div class="ap-top"><i class="rayas"></i><span class="lg">N</span>Estudio Nova</div>
+              <div class="ap-cab"><small>Documentos</small><b>Hechos esta semana</b></div>
+              <div class="ficha">
+                <div class="fila" data-d>Factura · Laura Font<span class="hecho">✓ enviada</span></div>
+                <div class="fila" data-d>Presupuesto · Carla Ros<span class="hecho">✓ listo</span></div>
+                <div class="fila" data-d>Consentimiento · Ana Gil<span class="hecho">✓ firmado</span></div>
+                <div class="fila" data-d>Bono mensual · Pau Vidal<span class="hecho">✓ enviado</span></div>
+                <div class="nota-f" data-d>Con tu logo, tus datos y tu formato.</div>
+              </div></div></div>
           </div>
 
           <div class="vista" data-k="medida">
             <div class="que"><h3>Procesos a medida</h3><p>Lo que hoy haces a mano cada día, hecho solo y conectado con lo que ya usas.</p></div>
             <div class="telefono"><div class="pantalla p-app" data-paso=".5"><div class="barra-tel"><span>20:00</span><span>●●● 5G ▮</span></div>
+              <div class="ap-top"><i class="rayas"></i><span class="lg">N</span>Estudio Nova</div>
               <div class="ap-cab"><small>Hecho hoy, solo</small><b>4 tareas</b></div>
               <div class="ficha">
                 <div class="fila" data-d>Pedido al proveedor<span class="hecho">✓ queda poco tinte</span></div>
@@ -812,8 +971,7 @@ footer a:hover{color:var(--tx)}
                 <div class="fila" data-d>Ventas a tu hoja de cálculo<span class="hecho">✓ al día</span></div>
                 <div class="fila" data-d>Copia de seguridad<span class="hecho">✓ hecha</span></div>
                 <div class="nota-f morado" data-d>Si una tarea se repite cada día, casi siempre se puede automatizar.</div>
-              </div>
-              <div class="ap-nav"><span>Agenda</span><span>Clientes</span><span>Chats</span><span class="on">Tareas</span></div></div></div>
+              </div></div></div>
           </div>
         </div>
       </div>
@@ -824,21 +982,19 @@ footer a:hover{color:var(--tx)}
   <section id="para-quien">
     <div class="contenedor quien">
       <div class="titulo-seccion aparece">
-        <span class="mini">Para tu negocio</span>
-        <h2>Cada negocio, a su medida.</h2>
-        <p>Partimos de lo que ya funciona y lo adaptamos a tu forma de trabajar.</p>
+        <p class="ante">Lo que nos diferencia</p>
+        <h2>Nos adaptamos a tu negocio. No al revés.</h2>
+        <p>De dentro hacia fuera: primero analizamos cómo funciona el negocio; después, la tecnología que encaja en él. Si algo se puede mejorar, lo mejoramos.</p>
       </div>
       <div class="aparece">
-        <div class="adapta-et">La misma base. Tu forma de trabajar.</div>
         <div class="reserva">
-          <div class="cab-flujo"><span>hecho solo · hoy</span><span class="estado">en marcha</span></div>
           <ul class="ejemplos" id="ejemplos">
-            <li class="ejemplo activo"><span class="negocio">Peluquería</span><b>Cita reservada a las 23:14</b><span class="det">Por WhatsApp, con el local cerrado.</span><span class="via">Atender</span></li>
-            <li class="ejemplo"><span class="negocio">Taller</span><b>Toca la revisión de tu coche</b><span class="det">Recordatorio al cliente: «¿Te busco hueco esta semana?»</span><span class="via">Cuidar</span></li>
-            <li class="ejemplo"><span class="negocio">Gimnasio</span><b>Clase de pilates del jueves, completa</b><span class="det">A quien pregunta, la IA le ofrece la del viernes.</span><span class="via">Organizar</span></li>
-            <li class="ejemplo"><span class="negocio">Restaurante</span><b>Reseña nueva en Google ★★★★★</b><span class="det">Pedida sola después de la cena.</span><span class="via">Cuidar</span></li>
-            <li class="ejemplo"><span class="negocio">Centro de estética</span><b>Resumen del mes</b><span class="det">312 citas, un 18 % más. El gráfico, en tu móvil.</span><span class="via">Controlar</span></li>
-            <li class="ejemplo"><span class="negocio">Floristería</span><b>Quedan pocas rosas</b><span class="det">Pedido al proveedor, enviado solo.</span><span class="via morado">A tu medida</span></li>
+            <li class="ejemplo activo"><span class="negocio">Peluquería</span><b>Cita reservada a las 23:14</b><span class="det">Por WhatsApp, con el local cerrado.</span><span class="via">Recepcionista</span></li>
+            <li class="ejemplo"><span class="negocio">Taller</span><b>Toca la revisión de tu coche</b><span class="det">Recordatorio al cliente: «¿Te busco hueco esta semana?»</span><span class="via">Recepcionista</span></li>
+            <li class="ejemplo"><span class="negocio">Gimnasio</span><b>Clase de pilates del jueves, completa</b><span class="det">A quien pregunta, la IA le ofrece la del viernes.</span><span class="via">Recepcionista</span></li>
+            <li class="ejemplo"><span class="negocio">Restaurante</span><b>Reseña nueva en Google ★★★★★</b><span class="det">Pedida sola después de la cena.</span><span class="via">Marketing</span></li>
+            <li class="ejemplo"><span class="negocio">Centro de estética</span><b>Resumen del mes</b><span class="det">312 citas, un 18 % más. El gráfico, en tu móvil.</span><span class="via">Informes y documentos</span></li>
+            <li class="ejemplo"><span class="negocio">Floristería</span><b>Quedan pocas rosas</b><span class="det">Pedido al proveedor, enviado solo.</span><span class="via morado">Conexiones</span></li>
           </ul>
           <div class="puntos" id="puntos" aria-hidden="true"></div>
         </div>
@@ -850,9 +1006,9 @@ footer a:hover{color:var(--tx)}
   <section id="ejemplo">
     <div class="contenedor">
       <div class="titulo-seccion aparece">
-        <span class="mini">Un ejemplo</span>
+        <p class="ante">Cómo se implanta</p>
         <h2>Así sería en una barbería.</h2>
-        <p>Un día cualquiera, de principio a fin. Baja y míralo en el teléfono.</p>
+        <p>La IA contesta a los clientes por WhatsApp y por teléfono, apunta las citas y avisa de lo importante. Un día cualquiera, de principio a fin.</p>
       </div>
       <div class="dia">
         <div class="tel-dia">
@@ -865,24 +1021,24 @@ footer a:hover{color:var(--tx)}
                 <div class="b el" data-d>Hecho ✅ Mañana a las 10:00. ¡Hasta mañana!<i>23:41</i></div>
               </div></div>
             <div class="pantalla p-app" data-h="1" data-paso=".3"><div class="barra-tel"><span>09:00</span><span>●●● 5G ▮</span></div>
-              <div class="ap-cab"><small>Barbería Centro</small><b>Hoy, viernes</b></div>
+              <div class="ap-top"><i class="rayas"></i><span class="lg centro">C</span>Barbería Centro</div>
+              <div class="ap-cab"><small>Agenda</small><b>Hoy, viernes</b></div>
               <div class="ap-lista">
-                <div class="ap-cita" data-d><span class="h">10:00</span><span class="n">Marc Serra<span>Corte y barba</span></span><span class="c">WhatsApp</span></div>
-                <div class="ap-cita" data-d><span class="h">10:45</span><span class="n">Jordi Puig<span>Corte</span></span><span class="c">WhatsApp</span></div>
-                <div class="ap-cita" data-d><span class="h">11:30</span><span class="n">Àlex Font<span>Degradado</span></span></div>
-                <div class="ap-cita" data-d><span class="h">12:15</span><span class="n">Pau Vidal<span>Arreglo de barba</span></span><span class="c">Fija</span></div>
-                <div class="ap-cita" data-d><span class="h">13:15</span><span class="n">Sergi Mas<span>Corte</span></span><span class="c">WhatsApp</span></div>
-                <div class="ap-cita" data-d><span class="h">17:00</span><span class="n">Pol Ruiz<span>Corte y barba</span></span><span class="c">WhatsApp</span></div>
+                <div class="ap-cita sv1" data-d><span class="h">10:00</span><span class="n">Marc Serra<em>✦</em><span>Corte y barba</span></span></div>
+                <div class="ap-cita" data-d><span class="h">10:45</span><span class="n">Jordi Puig<em>✦</em><span>Corte</span></span></div>
+                <div class="ap-cita sv2" data-d><span class="h">11:30</span><span class="n">Àlex Font<span>Degradado</span></span></div>
+                <div class="ap-cita sv3" data-d><span class="h">12:15</span><span class="n">Pau Vidal<span>Arreglo de barba</span></span><span class="c">Fija</span></div>
+                <div class="ap-cita" data-d><span class="h">13:15</span><span class="n">Sergi Mas<em>✦</em><span>Corte</span></span></div>
               </div>
-              <div class="ap-nav"><span class="on">Agenda</span><span>Clientes</span><span>Chats</span><span>Ajustes</span></div></div>
+              <div class="ap-ley"><span><i style="background:#3B63C4"></i>Corte</span><span><i style="background:#2E9E5B"></i>Corte y barba</span><span><i style="background:#D9822B"></i>Degradado</span><span><i style="background:#7C66D9"></i>Barba</span><span class="ley-ia">✦ La IA</span></div></div>
             <div class="pantalla p-app" data-h="2" data-paso=".7"><div class="barra-tel"><span>12:31</span><span>●●● 5G ▮</span></div>
+              <div class="ap-top"><i class="rayas"></i><span class="lg centro">C</span>Barbería Centro</div>
               <div class="ap-cab"><small>Conversaciones</small><b>Hoy</b></div>
               <div class="ap-lista">
                 <div class="ap-cita" data-d><span class="h">11:50</span><span class="n">Sergi Mas<span>Cancela su cita de las 13:15</span></span><span class="c gris">Cancelada</span></div>
                 <div class="ap-cita" data-d><span class="h">12:30</span><span class="n">Nil Roca<span>Pide hora para hoy · se queda las 13:15</span></span><span class="c">Reservada</span></div>
               </div>
-              <div class="nota-tel">El hueco no se ha quedado vacío: nadie ha tenido que coger el teléfono.</div>
-              <div class="ap-nav"><span>Agenda</span><span>Clientes</span><span class="on">Chats</span><span>Ajustes</span></div></div>
+              <div class="nota-tel">El hueco no se ha quedado vacío: nadie ha tenido que coger el teléfono.</div></div>
             <div class="pantalla" data-h="3" data-paso=".9"><div class="cab-wa"><span class="av">C</span><span><b>Barbería Centro</b><small>cuenta de empresa</small></span></div>
               <div class="chat">
                 <div class="b sis" data-d>Hoy</div>
@@ -893,6 +1049,7 @@ footer a:hover{color:var(--tx)}
               <div class="noti" data-d><span class="ic">C</span><span><b>Mañana, sábado <small>· ahora</small></b><span>11 citas, de 9:30 a 14:00. La primera, Jordi Puig (corte).<br>Hoy la IA ha dado 6 citas y ha recuperado 1 hueco.</span></span></div>
               </div></div>
             <div class="pantalla p-app" data-h="5" data-paso=".25"><div class="barra-tel"><span>21:10</span><span>●●● 5G ▮</span></div>
+              <div class="ap-top"><i class="rayas"></i><span class="lg centro">C</span>Barbería Centro</div>
               <div class="ap-cab"><small>¿Cómo vamos? · noviembre</small><b>318 clientes</b><span class="sub">12 % más que en noviembre del año pasado</span></div>
               <div class="grafico">
                 <div class="barras"><i data-d style="height:60%"></i><i data-d style="height:66%"></i><i data-d style="height:71%"></i><i data-d style="height:78%"></i><i class="ahora" data-d style="height:92%"></i></div>
@@ -901,8 +1058,7 @@ footer a:hover{color:var(--tx)}
               <div class="ficha">
                 <div class="fila" data-d>Reservas por WhatsApp<span>58 %</span></div>
                 <div class="fila" data-d>Huecos recuperados<span>14</span></div>
-              </div>
-              <div class="ap-nav"><span>Agenda</span><span>Clientes</span><span class="on">Números</span><span>Ajustes</span></div></div>
+              </div></div>
           </div>
         </div>
         <div class="horas">
@@ -921,32 +1077,34 @@ footer a:hover{color:var(--tx)}
   <section id="precios">
     <div class="contenedor">
       <div class="titulo-seccion aparece">
-        <span class="mini">Precios</span>
         <h2>Precio cerrado al mes.</h2>
-        <p>Según los servicios que elijas y los clientes que atiendes. Total transparencia: siempre sabes lo que pagas. Si un mes superas tu plan, te avisamos y no se cobra de más; si se mantiene, te proponemos el plan que mejor encaja.</p>
+        <p>Según las funciones que elijas y los clientes que atiendes. Total transparencia: siempre sabes lo que pagas. Si un mes superas tu plan, te avisamos y no se cobra de más; si se mantiene, te proponemos el plan que mejor encaja.</p>
       </div>
       <button type="button" class="boton secundario" id="ver-precios" aria-expanded="false" aria-controls="planes">Ver ejemplos de precio</button>
       <div class="planes" id="planes">
         <div class="plan destacado">
-          <span class="tam">Pequeño</span>
+          <span class="tam">Negocio pequeño</span>
+          <span class="nivel">Lo esencial · uso ligero</span>
           <span class="cuanto">Hasta 3 profesionales · hasta 300 clientes al mes</span>
           <span class="precio"><small>desde </small>60 €<small> /mes</small></span>
-          <ul><li>App con agenda, clientes y resultados</li><li>WhatsApp con IA</li><li>Recordatorios</li><li>Resumen del día</li></ul>
+          <ul><li>App personalizada</li><li>Recepcionista por WhatsApp</li><li>Recordatorios</li><li>Resumen del día</li></ul>
           <span class="como">Como la barbería del ejemplo.</span>
         </div>
         <div class="plan">
-          <span class="tam">Mediano</span>
+          <span class="tam">Negocio mediano</span>
+          <span class="nivel">Más completo · uso medio</span>
           <span class="cuanto">De 4 a 5 profesionales · hasta 700 clientes al mes</span>
           <span class="precio"><small>desde </small>120 €<small> /mes</small></span>
-          <ul><li>App con agenda, clientes y resultados</li><li>WhatsApp con IA</li><li>Teléfono con IA</li><li>Recordatorios</li><li>Avisos al móvil</li><li>Resumen del día</li></ul>
+          <ul><li>App personalizada</li><li>Recepcionista por WhatsApp y teléfono</li><li>Recordatorios</li><li>Citas fijas</li><li>Avisos al móvil</li><li>Resumen del día</li><li>Informes</li></ul>
         </div>
         <div class="plan">
-          <span class="tam">Grande</span>
+          <span class="tam">Negocio grande</span>
+          <span class="nivel">Más completo · uso intensivo</span>
           <span class="cuanto">Más de 5 profesionales · hasta 1.600 clientes al mes</span>
           <span class="precio"><small>desde </small>240 €<small> /mes</small></span>
-          <ul><li>Todo lo del mediano</li><li>Citas fijas</li><li>Más conversaciones, llamadas y recordatorios</li></ul>
+          <ul><li>Todo lo del mediano</li><li>Más conversaciones, llamadas y recordatorios</li></ul>
         </div>
-        <p class="nota-precios">Precios orientativos, IVA aparte. Te preparamos el tuyo sin compromiso. <a href="#contacto">Pide tu precio</a></p>
+        <p class="nota-precios">Precios orientativos, IVA aparte. Dependen de las funciones elegidas y del uso. Marketing, documentos y conexiones con otras herramientas, a medida. Te preparamos el tuyo sin compromiso. <a href="#contacto">Pide tu precio</a></p>
       </div>
     </div>
   </section>
@@ -955,16 +1113,15 @@ footer a:hover{color:var(--tx)}
   <section id="como">
     <div class="contenedor">
       <div class="titulo-seccion aparece">
-        <span class="mini">Cómo lo hacemos</span>
         <h2>De tu forma de trabajar a algo que funciona solo.</h2>
         <p>Tú no tienes que hacer nada técnico: nosotros nos ocupamos de todo.</p>
       </div>
       <div class="carril" aria-hidden="true"><i id="carril"></i></div>
       <div class="pasos" id="pasos">
         <div class="paso"><h3>Escuchamos</h3><p>Nos cuentas cómo trabajas y qué te quita más tiempo.</p></div>
-        <div class="paso"><h3>Lo preparamos</h3><p>Con tu horario, tus servicios y tus precios.</p></div>
-        <div class="paso"><h3>Lo probamos</h3><p>Con tu negocio, antes de que lo use ningún cliente.</p></div>
-        <div class="paso"><h3>Funciona sola</h3><p>Queda funcionando día y noche. Si algo falla, nos enteramos nosotros y lo arreglamos.</p></div>
+        <div class="paso"><h3>Analizamos</h3><p>Vemos cómo funciona el negocio y preparamos la IA y las automatizaciones que encajan en él.</p></div>
+        <div class="paso"><h3>Probamos</h3><p>Con tu negocio, antes de que lo use ningún cliente.</p></div>
+        <div class="paso"><h3>Funcionamos</h3><p>24/7, sin parar. Si algo falla, nos enteramos nosotros y lo arreglamos.</p></div>
       </div>
     </div>
   </section>
@@ -978,7 +1135,7 @@ footer a:hover{color:var(--tx)}
       </div>
       <div class="principios">
         <div class="principio"><h3>Probado a fondo</h3><p>Cada mejora pasa cientos de comprobaciones y conversaciones de prueba antes de llegar a tu negocio.</p></div>
-        <div class="principio"><h3>Siempre en marcha</h3><p>Si surge un fallo técnico, nos llega un aviso al momento y lo solucionamos. Y cada noche se hace una copia de seguridad.</p></div>
+        <div class="principio"><h3>Siempre en marcha, 24/7</h3><p>Funciona las 24 horas, los 7 días de la semana. Si surge un fallo técnico, nos llega un aviso al momento y lo solucionamos. Y cada noche se hace una copia de seguridad.</p></div>
         <div class="principio"><h3>Privacidad, ante todo</h3><p>Los datos de tus clientes se guardan en servidores en Europa y solo se usan para atenderlos.</p></div>
       </div>
     </div>
@@ -988,8 +1145,7 @@ footer a:hover{color:var(--tx)}
   <section id="nosotros">
     <div class="contenedor">
       <div class="nosotros aparece">
-        <span class="mini">Quiénes somos</span>
-        <h2>Detrás de todo, <span class="morado">personas.</span></h2>
+        <h2>Detrás de todo, <span class="acento">personas.</span></h2>
         <p>Lo preparamos contigo, lo montamos nosotros y lo cuidamos cada día. No vendemos un programa y desaparecemos: lo adaptamos a tu negocio y seguimos a tu lado.</p>      </div>
     </div>
   </section>
@@ -998,20 +1154,23 @@ footer a:hover{color:var(--tx)}
   <section id="preguntas" class="seguida">
     <div class="contenedor">
       <div class="titulo-seccion aparece">
-        <span class="mini">Preguntas frecuentes</span>
         <h2>Lo que suelen preguntarnos.</h2>
       </div>
       <div class="preguntas aparece">
         <details><summary>¿Tengo que saber de informática?</summary><p>No. Lo montamos y lo cuidamos nosotros. Tú solo utilizas una app sencilla.</p></details>
+        <details><summary>¿Tengo que cambiar mis programas?</summary><p>No. Nos adaptamos a lo que ya usas y a tu forma de trabajar.</p></details>
         <details><summary>¿Qué necesito yo?</summary><p>Solo tu móvil. No tienes que comprar ni instalar nada.</p></details>
         <details><summary>¿Puedo seguir dando citas yo?</summary><p>Sí. Las das, cambias o anulas desde la app cuando quieras, y la IA ve tus cambios al momento.</p></details>
         <details><summary>¿Y si la IA no sabe contestar algo?</summary><p>Te deja el recado y te avisa al móvil. Nunca se inventa una respuesta.</p></details>
         <details><summary>¿Hay permanencia?</summary><p>No. Pagas mes a mes y lo dejas cuando quieras.</p></details>
-        <details><summary>¿Cuánto se tarda en ponerlo en marcha?</summary><p>Unas dos semanas. Antes de activarlo, lo probamos con los datos reales de tu negocio.</p></details>
+        <details><summary>¿Cuánto se tarda en ponerlo en marcha?</summary><p>Lo básico, en unas dos semanas. Lo hecho a medida, según lo que necesites. Antes de activarlo, lo probamos con los datos reales de tu negocio.</p></details>
         <details><summary>¿Qué pasa con los datos de mis clientes?</summary><p>Se guardan en servidores en Europa, solo se usan para tu negocio y las conversaciones se borran a los seis meses.</p></details>
       </div>
     </div>
   </section>
+
+  <!-- CINTA: lo que ofrecemos, en movimiento -->
+  <div class="cinta" aria-label="Atiende 24/7, Sin dobles reservas, Recordatorios antes de cada cita, Sin permanencia, En marcha en unas dos semanas, Datos en servidores en Europa, Adaptado a tu forma de trabajar, Se integra a lo que ya usas"><div class="pista" aria-hidden="true"><span>Atiende 24/7</span><span>Sin dobles reservas</span><span>Recordatorios antes de cada cita</span><span>Sin permanencia</span><span>En marcha en unas dos semanas</span><span>Datos en servidores en Europa</span><span>Adaptado a tu forma de trabajar</span><span>Se integra a lo que ya usas</span><span>Atiende 24/7</span><span>Sin dobles reservas</span><span>Recordatorios antes de cada cita</span><span>Sin permanencia</span><span>En marcha en unas dos semanas</span><span>Datos en servidores en Europa</span><span>Adaptado a tu forma de trabajar</span><span>Se integra a lo que ya usas</span></div></div>
 
   <!-- CONTACTO: ME INTERESA -->
   <section id="contacto">
@@ -1052,18 +1211,49 @@ footer a:hover{color:var(--tx)}
 </main>
 
 <footer>
-  <div class="contenedor fila">
-    <span>© 2026 GZLab · Tarragona · Todo tu negocio. Funcionando solo.</span>
-    <a href="privacidad.html">Privacidad</a>
+  <div class="contenedor pie">
+    <div class="pie-marca"><a class="marca" href="#inicio" aria-label="GZLab, inicio"><svg viewBox="0 0 304.94 82.85" aria-hidden="true"><use href="#logoGZ" width="304.94" height="82.85"/></svg></a><p>Automatización de procesos con IA para tu negocio.</p></div>
+    <div class="pie-col"><h4>Qué hacemos</h4><a href="#servicios">Funciones</a><a href="#ejemplo">Un ejemplo</a><a href="#precios">Precios</a></div>
+    <div class="pie-col"><h4>GZLab</h4><a href="#como">Cómo lo hacemos</a><a href="#nosotros">Quiénes somos</a><a href="#preguntas">Preguntas frecuentes</a></div>
+    <div class="pie-col"><h4>Contacto</h4><a href="#contacto">Me interesa</a><a href="mailto:gzlab026@gmail.com">gzlab026@gmail.com</a><a href="privacidad.html">Privacidad</a></div>
   </div>
+  <div class="contenedor pie-abajo">© 2026 GZLab · Tarragona</div>
 </footer>
 <script>
-// ── Esquema de la portada: líneas de cada entrada a la IA y de la IA a cada salida, con pulsos púrpura.
+// ── Cabecera: línea fina debajo solo cuando ya has bajado.
+const cabecera = document.querySelector('header');
+addEventListener('scroll', () => cabecera.classList.toggle('bajado', scrollY > 8), { passive: true });
+// ── Menú de tres rayas (móvil): se abre y se cierra; al tocar un enlace, se cierra.
+const menuBtn = document.getElementById('menuBtn');
+const ponerMenu = (a) => { cabecera.classList.toggle('abierto', a); menuBtn.setAttribute('aria-expanded', a ? 'true' : 'false'); menuBtn.setAttribute('aria-label', a ? 'Cerrar menú' : 'Menú'); document.documentElement.style.overflow = a ? 'hidden' : ''; };
+const cerrarMenu = () => ponerMenu(false);
+menuBtn.addEventListener('click', () => ponerMenu(!cabecera.classList.contains('abierto')));
+addEventListener('keydown', e => { if (e.key === 'Escape') cerrarMenu(); });
+cabecera.querySelectorAll('nav a').forEach(a => a.addEventListener('click', cerrarMenu));
+
+// ── Título: la palabra de la pastilla va cambiando (como en Notion).
+const rota = document.getElementById('rota'), palabrasRota = ['funciona', 'atiende', 'responde', 'se organiza', 'se gestiona', 'trabaja'];
+let iRota = 0;
+function anchoDe(t) { const s = document.createElement('span'); s.textContent = t; s.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap'; rota.append(s); const w = s.getBoundingClientRect().width; s.remove(); return w; }
+rota.style.width = anchoDe(palabrasRota[0]) + 'px';
+addEventListener('resize', () => { rota.style.width = anchoDe(rota.textContent) + 'px'; });
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!quieto) setInterval(() => {
+  if (document.hidden || document.documentElement.classList.contains('editando')) return;
+  iRota = (iRota + 1) % palabrasRota.length;
+  const viejo = rota.firstElementChild, nuevo = document.createElement('span');
+  nuevo.textContent = palabrasRota[iRota]; nuevo.className = 'entra';
+  viejo.classList.add('sale');
+  rota.style.width = anchoDe(palabrasRota[iRota]) + 'px';
+  setTimeout(() => { viejo.remove(); rota.append(nuevo); void nuevo.offsetWidth; nuevo.className = ''; }, 300);
+}, 2800);
+
+// ── Esquema de la portada: una línea de cada entrada a la IA y de la IA a cada salida.
 function dibujarLineas() {
   const caja = document.getElementById('esquema'), ia = document.getElementById('ia'), svg = document.getElementById('lineas');
   const c = caja.getBoundingClientRect(), r = ia.getBoundingClientRect();
   const iaY = r.top + r.height / 2 - c.top, iaIzq = r.left - c.left, iaDer = r.right - c.left;
-  let lineas = '', pulsos = '', i = 0;
+  let lineas = '', viajes = '';
   caja.querySelectorAll('.col .nodo').forEach(n => {
     const b = n.getBoundingClientRect(), y = b.top + b.height / 2 - c.top;
     const entra = n.parentElement.classList.contains('entra');
@@ -1072,38 +1262,40 @@ function dibujarLineas() {
     const mx = (x1 + x2) / 2;
     const ruta = `M${x1.toFixed(1)} ${y1.toFixed(1)} C${mx.toFixed(1)} ${y1.toFixed(1)}, ${mx.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
     lineas += `<path class="linea ${entra ? '' : 'l-sale'}" pathLength="100" d="${ruta}"/>`;
-    pulsos += `<path class="pulso" pathLength="200" style="animation-delay:${(i++ * .35).toFixed(2)}s" d="${ruta}"/>`;
+    viajes += `<path class="viaje" id="v-${n.dataset.k}" pathLength="100" d="${ruta}"/>`;
   });
-  svg.innerHTML = lineas + pulsos;
+  svg.innerHTML = lineas + viajes;
 }
 addEventListener('resize', dibujarLineas);
 dibujarLineas();
-// Se monta al entrar: IA → entradas → líneas → salidas → pulsos.
+// Se monta al entrar: IA → entradas → líneas → salidas.
 setTimeout(() => document.getElementById('esquema').classList.add('montado'), 150);
+
+// ── Y luego cuenta casos, uno detrás de otro: entra algo, la IA piensa y sale hecho.
+const casos = [['e0', 's0'], ['e1', 's1'], ['e2', 's2'], ['e3', 's3'], ['e4', 's4']];
+let iCaso = 0;
+const nodoK = k => document.querySelector(`.esquema .nodo[data-k="${k}"]`);
+function encender(k) { const v = document.getElementById('v-' + k); if (!v) return; v.classList.remove('va'); void v.getBoundingClientRect(); v.classList.add('va'); }
+function contarCaso() {
+  if (document.hidden || document.documentElement.classList.contains('editando')) return;
+  const [a, b] = casos[iCaso], ia = document.getElementById('ia');
+  iCaso = (iCaso + 1) % casos.length;
+  document.querySelectorAll('.esquema .nodo.activo').forEach(n => n.classList.remove('activo'));
+  document.querySelectorAll('.esquema .viaje.va').forEach(v => v.classList.remove('va'));
+  nodoK(a).classList.add('activo'); encender(a);
+  setTimeout(() => ia.classList.add('pensando'), 750);
+  setTimeout(() => { ia.classList.remove('pensando'); encender(b); }, 1900);
+  setTimeout(() => nodoK(b).classList.add('activo'), 2600);
+}
+if (!quieto) setTimeout(() => { contarCaso(); setInterval(contarCaso, 4600); }, 2600);
 
 // ── Aparecer al bajar (con un poco de escalera en los bloques).
 document.querySelectorAll('.bloque, .muestra, .principio, .contacto, section .titulo-seccion').forEach(el => el.classList.add('aparece'));
 document.querySelectorAll('.bloque').forEach((b, i) => b.style.transitionDelay = (i % 2 * .1) + 's');
 document.querySelectorAll('.principio').forEach((p, i) => p.style.transitionDelay = (i * .1) + 's');
-const vigia = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); vigia.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+const vigia = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); vigia.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0 });
 document.querySelectorAll('.aparece').forEach(el => vigia.observe(el));
 
-// ── Frase grande: cada palabra se enciende según bajas.
-const frase = document.getElementById('frase'), titular = frase.querySelector('h2');
-if (!titular.querySelector('.palabra')) {
-  const textos = [], w = document.createTreeWalker(titular, NodeFilter.SHOW_TEXT);
-  while (w.nextNode()) textos.push(w.currentNode);
-  textos.forEach(t => {
-    const trozo = document.createDocumentFragment();
-    t.textContent.split(/(\s+)/).forEach(s => {
-      if (!s) return;
-      if (/^\s+$/.test(s)) { trozo.append(s); return; }
-      const p = document.createElement('span'); p.className = 'palabra'; p.textContent = s; trozo.append(p);
-    });
-    t.replaceWith(trozo);
-  });
-}
-const palabras = [...titular.querySelectorAll('.palabra')];
 const pasos = [...document.querySelectorAll('#pasos .paso')], carril = document.getElementById('carril');
 const entre = (x) => Math.max(0, Math.min(1, x));
 const horas = [...document.querySelectorAll('.hora')], pantallasDia = [...document.querySelectorAll('#tel-dia .pantalla')];
@@ -1112,10 +1304,6 @@ let pendiente = false;
 function alBajar() {
   pendiente = false;
   const vh = innerHeight;
-  const f = frase.getBoundingClientRect();
-  const pf = entre((vh * .55 - f.top) / (f.height - vh * .45));
-  const n = Math.ceil(pf * palabras.length * 1.08);
-  palabras.forEach((p, i) => p.classList.toggle('on', i < n));
   const m = document.getElementById('pasos').getBoundingClientRect();
   const pm = entre((vh * .85 - m.top) / (m.height + vh * .25));
   carril.style.width = (pm * 100).toFixed(1) + '%';
