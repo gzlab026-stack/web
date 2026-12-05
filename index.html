@@ -1249,9 +1249,7 @@ cabecera.querySelectorAll('nav a').forEach(a => a.addEventListener('click', cerr
 const rota = document.getElementById('rota'), palabrasRota = ['funciona', 'atiende', 'responde', 'se organiza', 'se gestiona', 'trabaja'];
 let iRota = 0;
 function anchoDe(t) { const s = document.createElement('span'); s.textContent = t; s.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap'; rota.append(s); const w = s.getBoundingClientRect().width; s.remove(); return w; }
-rota.style.width = anchoDe(palabrasRota[0]) + 'px';
-addEventListener('resize', () => { rota.style.width = anchoDe(rota.textContent) + 'px'; });
-if (document.fonts) document.fonts.ready.then(() => { rota.style.width = anchoDe(rota.textContent) + 'px'; });
+addEventListener('resize', () => { rota.style.width = ''; });
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!quieto) setInterval(() => {
   if (document.hidden || document.documentElement.classList.contains('editando')) return;
@@ -1259,6 +1257,7 @@ if (!quieto) setInterval(() => {
   const viejo = rota.firstElementChild, nuevo = document.createElement('span');
   nuevo.textContent = palabrasRota[iRota]; nuevo.className = 'entra';
   viejo.classList.add('sale');
+  rota.style.width = rota.getBoundingClientRect().width + 'px'; void rota.offsetWidth;
   rota.style.width = anchoDe(palabrasRota[iRota]) + 'px';
   setTimeout(() => { viejo.remove(); rota.append(nuevo); void nuevo.offsetWidth; nuevo.className = ''; }, 300);
 }, 2800);
