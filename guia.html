@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía de uso · GZLab</title>
-<meta name="description" content="Cómo funciona tu barbería con GZLab: la recepcionista con IA, la app y lo que haces tú.">
+<meta name="description" content="Cómo funciona tu barbería con GZLab: la IA, la app y lo que haces tú.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -67,7 +67,7 @@ li b,p b{color:var(--tx);font-weight:600}
 /* Tarjetas */
 .rejilla{display:grid;gap:12px}
 @media (min-width:640px){.rejilla{grid-template-columns:repeat(2,1fr)}}
-@media (min-width:860px){.rejilla.tres{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:860px){.rejilla.tres{grid-template-columns:repeat(3,1fr)}.rejilla.tres .ancha{grid-column:1/-1}}
 .tarjeta{background:var(--s1);border:1px solid var(--li);border-radius:16px;padding:18px}
 .tarjeta h3{margin:0 0 8px;font-size:17px;display:flex;align-items:center;gap:10px}
 .tarjeta h3 .ic{width:30px;height:30px;border-radius:9px;background:var(--acBg);border:1px solid var(--acLi);display:grid;place-items:center;font-size:15px;flex:none}
@@ -101,9 +101,6 @@ footer{margin-top:24px;padding-top:24px;border-top:1px solid var(--li);color:var
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:13.5px;border:1px solid var(--li2);border-radius:999px;padding:4px 11px;color:var(--tx);background:var(--s2)}
 .chip.ia{border-color:var(--puLi);background:var(--puBg)}
-.bloque.viene{border-style:dashed;border-color:var(--puLi);grid-column:1/-1}
-.bloque.viene .nom{color:var(--pu)}
-.bloque.viene .chip{color:var(--mu);background:transparent;border-style:dashed}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
 @media print{body{background:#fff;color:#000}.volver,.indice,.cab-pag{display:none}}
 </style>
@@ -115,7 +112,7 @@ footer{margin-top:24px;padding-top:24px;border-top:1px solid var(--li);color:var
   <a class="volver" href="index.html">← Volver a GZLab</a>
   <div class="mini">Guía de uso</div>
   <h1>Tu barbería, <b>funcionando sola</b>.</h1>
-  <p class="entradilla">Lo justo para empezar: cómo trabaja la recepcionista, qué ves en tu app y qué te toca a ti.</p>
+  <p class="entradilla">Lo justo para empezar: cómo trabaja la IA, qué ves en tu app y qué te toca a ti.</p>
 
   <ul class="indice">
     <li><a href="#como">Cómo funciona</a></li>
@@ -156,15 +153,13 @@ footer{margin-top:24px;padding-top:24px;border-top:1px solid var(--li);color:var
     <p class="sub">Atender es solo el principio. Según lo que tengas contratado:</p>
     <div class="bloques">
       <div class="bloque"><div class="nom">Atender</div><h3>Siempre abierto.</h3>
-        <div class="chips"><span class="chip ia">WhatsApp con IA</span><span class="chip ia">Teléfono con IA</span></div></div>
+        <div class="chips"><span class="chip ia">WhatsApp</span><span class="chip ia">Llamadas</span></div></div>
       <div class="bloque"><div class="nom">Organizar</div><h3>Todo en su sitio.</h3>
         <div class="chips"><span class="chip">Agenda</span><span class="chip">Fichas de clientes</span><span class="chip">Conversaciones</span><span class="chip">Ausencias y cancelaciones</span><span class="chip">Citas fijas</span></div></div>
-      <div class="bloque"><div class="nom">Cuidar</div><h3>Que vuelvan.</h3>
+      <div class="bloque"><div class="nom">Recordar</div><h3>Que no se olviden.</h3>
         <div class="chips"><span class="chip">Recordatorios por WhatsApp</span></div></div>
       <div class="bloque"><div class="nom">Controlar</div><h3>Tus números, claros.</h3>
-        <div class="chips"><span class="chip">Avisos al móvil</span><span class="chip">Resumen del día</span><span class="chip">Resultados en gráficos</span></div></div>
-      <div class="bloque viene"><div class="nom">Y lo que viene</div><h3>Cada vez hace más.</h3>
-        <div class="chips"><span class="chip">Reseñas en Google</span><span class="chip">Campañas por WhatsApp</span><span class="chip">Bonos mensuales</span><span class="chip">Agenda por profesional</span><span class="chip">Idiomas</span></div></div>
+        <div class="chips"><span class="chip">Avisos al móvil</span><span class="chip">Resumen del día</span><span class="chip">Números</span></div></div>
     </div>
   </section>
 
@@ -175,31 +170,37 @@ footer{margin-top:24px;padding-top:24px;border-top:1px solid var(--li);color:var
     <ol class="numerados">
       <li>Abre <b>tu app</b> en el móvil y entra con <b>tu contraseña</b>.</li>
       <li><b>Añádela a la pantalla de inicio</b> (menú del navegador → «Añadir a pantalla de inicio»). En iPhone, desde Safari.</li>
-      <li>Activa los avisos: <span class="ruta">Ajustes → Avisos al móvil</span>.</li>
-      <li>Repasa <b>horario, servicios y barberos</b> en <span class="ruta">Ajustes</span>.</li>
-      <li>Ponle <b>nombre y forma de hablar</b> a la IA: <span class="ruta">Ajustes → Su nombre y cómo habla</span>.</li>
+      <li>Activa los avisos: <span class="ruta">Ajustes → Mi móvil → Avisos al móvil</span>.</li>
+      <li>Repasa el <b>horario</b> en <span class="ruta">Ajustes</span>, y los <b>servicios y barberos</b> en el <b>menú</b>.</li>
+      <li>Ponle <b>nombre y forma de hablar</b> a la IA: <span class="ruta">menú IA → Nombre y personalidad</span>.</li>
     </ol>
   </section>
 
   <!-- 3 -->
   <section id="app">
     <h2><span class="n">04</span>Tu app</h2>
-    <p class="sub">Seis pestañas abajo. Arriba, la campana con los avisos pendientes y el botón para ponerla clara u oscura.</p>
+    <p class="sub">Menú a la izquierda (en el móvil, las tres rayas). Arriba: <b>Dar cita</b>, la campana con los avisos y el botón claro/oscuro.</p>
     <div class="rejilla tres">
       <div class="tarjeta"><h3><span class="ic">🏠</span>Inicio</h3>
         <ul><li>Lo de hoy de un vistazo.</li><li>La próxima cita y los huecos libres.</li><li>Toca una hora libre para dar cita.</li></ul></div>
       <div class="tarjeta"><h3><span class="ic">📅</span>Agenda</h3>
-        <ul><li>Día, semana o mes.</li><li>Toca una hora libre o <b>«+ Libre»</b> para dar cita.</li><li>Toca una cita para cambiarla o anularla.</li></ul></div>
+        <ul><li>Día, semana o mes.</li><li>Toca una hora libre o <b>Dar cita</b>.</li><li>Toca una cita para cambiarla o anularla.</li><li>Arriba, <b>Citas fijas</b>.</li></ul></div>
       <div class="tarjeta"><h3><span class="ic">🔔</span>La campana</h3>
         <ul><li>Recados de la IA para ti.</li><li><b>Llamar</b>, <b>Dar cita</b> o <b>Resuelto</b>.</li></ul></div>
       <div class="tarjeta"><h3><span class="ic">👤</span>Clientes</h3>
-        <ul><li>Busca, o ordénalos de la A a la Z.</li><li>Visitas, lo que suele pedir, notas privadas.</li><li>Bloquear a quien no viene.</li></ul></div>
+        <ul><li>Busca, o elige <b>Recientes</b> o <b>Alfabético</b>.</li><li>Visitas, lo que suele pedir, notas privadas.</li><li>Bloquear a quien no viene.</li></ul></div>
       <div class="tarjeta"><h3><span class="ic">💬</span>Chats</h3>
         <ul><li>Lo que la IA ha hablado con cada cliente.</li><li>Últimos 14 días. Solo para leer.</li></ul></div>
       <div class="tarjeta"><h3><span class="ic">📊</span>Números</h3>
-        <ul><li>Citas e ingresos del mes.</li><li>Comparado con el mes pasado.</li><li>Por dónde llegan las citas.</li></ul></div>
-      <div class="tarjeta"><h3><span class="ic">⚙️</span>Ajustes</h3>
-        <ul><li>Arriba eliges: Barbería, Recepcionista o Móvil.</li><li>Horario, servicios, cómo habla la IA, avisos.</li><li>El botón <b>Guía</b> abre esta página.</li></ul></div>
+        <ul><li>Citas e ingresos del mes que elijas.</li><li>Comparado con el anterior.</li><li>Servicios y por dónde llegan las citas.</li></ul></div>
+      <div class="tarjeta"><h3><span class="ic">✂️</span>Barberos y Ausencias</h3>
+        <ul><li>Quién trabaja.</li><li>Vacaciones y días libres de cada uno.</li></ul></div>
+      <div class="tarjeta"><h3><span class="ic">🏷️</span>Servicios</h3>
+        <ul><li>Precio, duración y color.</li><li>Cómo lo piden los clientes.</li></ul></div>
+      <div class="tarjeta"><h3><span class="ic">✨</span>IA</h3>
+        <ul><li>Nombre y personalidad.</li><li>Preguntas frecuentes y reglas para pedir cita.</li><li>Recordatorios a los clientes.</li></ul></div>
+      <div class="tarjeta ancha"><h3><span class="ic">⚙️</span>Ajustes</h3>
+        <ul><li><b>Mi barbería</b>: datos, horario, cierres y horarios especiales.</li><li><b>Mi móvil</b> y <b>Mi cuenta</b>.</li><li>En el menú, <b>Guía</b> abre esta página.</li></ul></div>
     </div>
   </section>
 
@@ -218,6 +219,7 @@ footer{margin-top:24px;padding-top:24px;border-top:1px solid var(--li);color:var
     </div>
     <ul>
       <li>En cada cita: <b>quién, qué servicio, con qué barbero y una nota</b>.</li>
+      <li>Cada servicio tiene su <b>color</b>. <b>✦</b> = la cita la dio la IA.</li>
       <li>El <b>historial</b> de la cita dice quién la hizo y quién la tocó.</li>
       <li>¿La anuló sin querer? <b>«Recuperar»</b>.</li>
     </ul>
@@ -230,17 +232,19 @@ footer{margin-top:24px;padding-top:24px;border-top:1px solid var(--li);color:var
     <table class="tabla">
       <thead><tr><th>Quiero</th><th>Dónde</th></tr></thead>
       <tbody>
-        <tr><td>Dar una cita yo</td><td><span class="ruta">+ Nueva cita</span> o toca una hora libre</td></tr>
+        <tr><td>Dar una cita yo</td><td><span class="ruta">Dar cita</span>, arriba, o toca una hora libre</td></tr>
         <tr><td>Cambiar o anular una cita</td><td>Toca la cita → <b>Cambiar</b> o <b>Cancelar cita</b></td></tr>
-        <tr><td>Cerrar por vacaciones o festivo</td><td><span class="ruta">Ajustes → Días cerrados y horarios especiales</span></td></tr>
-        <tr><td>Abrir distinto un día</td><td><span class="ruta">Ajustes → Días cerrados y horarios especiales</span></td></tr>
-        <tr><td>Un barbero no viene</td><td><span class="ruta">Ajustes → Barberos</span></td></tr>
-        <tr><td>Cambiar precios o servicios</td><td><span class="ruta">Ajustes → Servicios y precios</span></td></tr>
-        <tr><td>Que la IA sepa algo (pagos, aparcamiento…)</td><td><span class="ruta">Ajustes → Preguntas frecuentes</span> o <span class="ruta">Datos de la barbería</span></td></tr>
-        <tr><td>Un cliente que viene cada semana</td><td><span class="ruta">Ajustes → Citas fijas</span></td></tr>
+        <tr><td>Cerrar por vacaciones o festivo</td><td><span class="ruta">Ajustes → Cierres</span></td></tr>
+        <tr><td>Abrir distinto un día</td><td><span class="ruta">Ajustes → Horarios especiales</span></td></tr>
+        <tr><td>Un barbero no viene</td><td><span class="ruta">Ausencias</span></td></tr>
+        <tr><td>Cambiar precios o servicios</td><td><span class="ruta">Servicios</span></td></tr>
+        <tr><td>Que la IA sepa algo (pagos, aparcamiento…)</td><td><span class="ruta">IA → Preguntas frecuentes</span> o <span class="ruta">Ajustes → Datos de la barbería</span></td></tr>
+        <tr><td>Un cliente que viene cada semana</td><td><span class="ruta">Agenda → Citas fijas</span> (o «Se repite» al dar la cita)</td></tr>
         <tr><td>Que alguien no pueda reservar</td><td>Su ficha en <span class="ruta">Clientes</span> → <b>Bloquear cliente</b></td></tr>
-        <tr><td>Encender o apagar recordatorios</td><td><span class="ruta">Ajustes → Recordatorios a los clientes</span></td></tr>
-        <tr><td>Cuántas citas puede tener un cliente</td><td><span class="ruta">Ajustes → Reglas para pedir cita</span></td></tr>
+        <tr><td>Encender o apagar recordatorios</td><td><span class="ruta">IA → Recordatorios a los clientes</span></td></tr>
+        <tr><td>Cuántas citas puede tener un cliente</td><td><span class="ruta">IA → Reglas para pedir cita</span></td></tr>
+        <tr><td>Cambiar el logo o el nombre de la app</td><td>Toca el <b>logo</b>, arriba</td></tr>
+        <tr><td>Cambiar la contraseña</td><td><span class="ruta">Ajustes → Mi cuenta</span></td></tr>
       </tbody>
     </table>
   </section>
@@ -293,7 +297,7 @@ footer{margin-top:24px;padding-top:24px;border-top:1px solid var(--li);color:var
     <p class="nota"><b>Recuerda:</b> todo se cambia desde tu app, cuando quieras. Si no sabes dónde está algo, pregúntanos.</p>
   </section>
 
-  <footer>GZLab · Guía de uso · noviembre de 2026</footer>
+  <footer>GZLab · Guía de uso · diciembre de 2026</footer>
 </div>
 </body>
 </html>
