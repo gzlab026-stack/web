@@ -51,7 +51,8 @@ button.boton{font-family:inherit;cursor:pointer;background:none;color:var(--tx)}
 .boton.secundario:hover{background:#DCE5F6}
 .barra .boton{padding:6px 14px;font-size:15px}
 @media (max-width:480px){.barra .boton{padding:6px 11px;font-size:14px}.marca svg{height:24px}}
-.derecha{justify-self:end;display:flex;align-items:center}
+.derecha{justify-self:end;display:flex;align-items:center;gap:8px}
+@media (max-width:719px){.boton-alta{display:none}}
 .menu-btn{width:38px;height:38px;border:0;background:none;padding:9px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:5px}
 .menu-btn span{display:block;height:2px;border-radius:2px;background:var(--tx);transition:transform .25s ease,opacity .2s ease}
 header.abierto .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -68,6 +69,7 @@ header.abierto .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45
   nav li a{display:block;padding:18px 2px;font-size:22px;font-weight:600;letter-spacing:-.01em;border-bottom:1px solid var(--li)}
 }
 @media (min-width:1300px){.menu-btn{display:none}}
+@media (min-width:720px){.solo-movil{display:none}}
 @media (prefers-reduced-motion:reduce){nav ul{transition:none}}
 
 /* Portada: título centrado con palabra en pastilla (estilo Notion) y esquema apaisado que cuenta casos reales */
@@ -576,11 +578,13 @@ footer{padding:56px 0 40px;font-size:15px}
         <li><a href="#precios">Precios</a></li>
         <li><a href="#como">Cómo lo hacemos</a></li>
         <li><a href="#nosotros">Quiénes somos</a></li>
+        <li class="solo-movil"><a href="alta">Formulario de alta</a></li>
       </ul>
     </nav>
     </div>
     <a class="marca" href="#inicio" aria-label="GZLab, inicio"><svg viewBox="0 0 304.94 82.85" aria-hidden="true"><use href="#logoGZ" width="304.94" height="82.85"/></svg></a>
     <div class="derecha">
+      <a class="boton secundario boton-alta" href="alta">Alta</a>
       <a class="boton primario" href="#contacto">Me interesa</a>
     </div>
   </div>
@@ -1092,14 +1096,13 @@ footer{padding:56px 0 40px;font-size:15px}
     <div class="contenedor">
       <div class="titulo-seccion aparece">
         <h2>Precio cerrado al mes.</h2>
-        <p>Según las funciones que elijas y los clientes que atiendes. Total transparencia: siempre sabes lo que pagas. Si un mes superas tu plan, te avisamos y no se cobra de más; si se mantiene, te proponemos el plan que mejor encaja.</p>
+        <p>Según las funciones que elijas y el uso que tengan. Total transparencia: siempre sabes lo que pagas. Si un mes superas tu plan, te avisamos y no se cobra de más; si se mantiene, te proponemos el plan que mejor encaja.</p>
       </div>
       <button type="button" class="boton secundario" id="ver-precios" aria-expanded="false" aria-controls="planes">Ver ejemplos de precio</button>
       <div class="planes" id="planes">
         <div class="plan destacado">
           <span class="tam">Negocio pequeño</span>
           <span class="nivel">Lo esencial · uso ligero</span>
-          <span class="cuanto">Hasta 3 profesionales · hasta 300 clientes al mes</span>
           <span class="precio"><small>desde </small>60 €<small> /mes</small></span>
           <ul><li>App personalizada</li><li>Recepcionista por WhatsApp</li><li>Recordatorios</li><li>Resumen del día</li></ul>
           <span class="como">Como la barbería del ejemplo.</span>
@@ -1107,14 +1110,12 @@ footer{padding:56px 0 40px;font-size:15px}
         <div class="plan">
           <span class="tam">Negocio mediano</span>
           <span class="nivel">Más completo · uso medio</span>
-          <span class="cuanto">De 4 a 5 profesionales · hasta 700 clientes al mes</span>
           <span class="precio"><small>desde </small>120 €<small> /mes</small></span>
           <ul><li>App personalizada</li><li>Recepcionista por WhatsApp y teléfono</li><li>Recordatorios</li><li>Citas fijas</li><li>Avisos al móvil</li><li>Resumen del día</li><li>Informes</li></ul>
         </div>
         <div class="plan">
           <span class="tam">Negocio grande</span>
           <span class="nivel">Más completo · uso intensivo</span>
-          <span class="cuanto">Más de 5 profesionales · hasta 1.600 clientes al mes</span>
           <span class="precio"><small>desde </small>240 €<small> /mes</small></span>
           <ul><li>Todo lo del mediano</li><li>Más conversaciones, llamadas y recordatorios</li></ul>
         </div>
@@ -1219,6 +1220,7 @@ footer{padding:56px 0 40px;font-size:15px}
           <p id="gracias-texto">Te escribimos muy pronto.</p>
         </div>
         <div class="correo">¿Prefieres escribir? <a href="mailto:gzlab026@gmail.com">gzlab026@gmail.com</a></div>
+        <div class="correo">¿Ya lo tienes claro? Rellena el <a href="alta">formulario de alta</a></div>
       </div>
     </div>
   </section>
@@ -1229,7 +1231,7 @@ footer{padding:56px 0 40px;font-size:15px}
     <div class="pie-marca"><a class="marca" href="#inicio" aria-label="GZLab, inicio"><svg viewBox="0 0 304.94 82.85" aria-hidden="true"><use href="#logoGZ" width="304.94" height="82.85"/></svg></a><p>Automatización de procesos con IA para tu negocio.</p></div>
     <div class="pie-col"><h4>Qué hacemos</h4><a href="#servicios">Funciones</a><a href="#ejemplo">Un ejemplo</a><a href="#precios">Precios</a></div>
     <div class="pie-col"><h4>GZLab</h4><a href="#como">Cómo lo hacemos</a><a href="#nosotros">Quiénes somos</a><a href="#preguntas">Preguntas frecuentes</a></div>
-    <div class="pie-col"><h4>Contacto</h4><a href="#contacto">Me interesa</a><a href="mailto:gzlab026@gmail.com">gzlab026@gmail.com</a><a href="privacidad.html">Privacidad</a></div>
+    <div class="pie-col"><h4>Contacto</h4><a href="#contacto">Me interesa</a><a href="alta">Formulario de alta</a><a href="mailto:gzlab026@gmail.com">gzlab026@gmail.com</a><a href="privacidad.html">Privacidad</a></div>
   </div>
   <div class="contenedor pie-abajo">© 2026 GZLab · Tarragona</div>
 </footer>
