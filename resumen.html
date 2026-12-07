@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumen del alta · GZLab</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cstyle%3E.i%7Bfill%3A%23111111%7D.s%7Bstroke%3A%23111111%7D.m%7Bstroke%3A%235B47B8%7D.z%7Bstroke%3A%232383E2%7D.v%7Bfill%3A%2316A34A%7D%40media%20(prefers-color-scheme%3A%20dark)%7B.i%7Bfill%3A%23FFFFFF%7D.s%7Bstroke%3A%23FFFFFF%7D.m%7Bstroke%3A%23A898F0%7D.z%7Bstroke%3A%237DB8F2%7D.v%7Bfill%3A%234ADE80%7D%7D%3C%2Fstyle%3E%3Cpath%20d%3D%22M12.000%2014.000%20L47.000%2014.000%20M48.284%2017.345%20L15.716%2046.655%20M17.000%2050.000%20L52.000%2050.000%22%20fill%3D%22none%22%20class%3D%22s%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22butt%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2214%22%20r%3D%226%22%20class%3D%22i%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2214%22%20r%3D%225%22%20fill%3D%22none%22%20class%3D%22m%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2250%22%20r%3D%225%22%20fill%3D%22none%22%20class%3D%22z%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2250%22%20r%3D%227%22%20class%3D%22v%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="letra/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* La misma casa que la web y el formulario de alta. El resumen del alta de un negocio, tal como se le envió, para firmarlo.
+   Las partes comunes con la zona privada (la hoja del resumen) salen del mismo sitio: cambiarlas en las dos. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(letra/inter-latin.woff2) format('woff2')}
+:root{
+  --bg:#FFFFFF; --s1:#FFFFFF; --gr:#F6F5F4; --li:#E9E9E7; --li2:#D3D1CB;
+  --tx:#191919; --mu:#615D59; --ac:#1E3A8A; --ac2:#2A4BA8; --acBg:#E8EEF9; --acLi:#B9C7E8;
+  --ok:#15803D; --okBg:#E6F4EA; --da:#B42318; --daBg:#FDECEA;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+svg{display:block}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* Barra */
+header{position:sticky;top:0;z-index:10;height:64px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:0 max(16px,calc((100vw - 1148px) / 2));background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--li)}
+.marca svg{height:26px;width:auto}
+.titulo-barra{margin:0;justify-self:start;font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--ac);white-space:nowrap}
+.salir{justify-self:end;border:0;background:none;color:var(--mu);font-size:15px;font-weight:500;padding:8px 10px;border-radius:8px;cursor:pointer}
+.salir:hover{background:var(--gr);color:var(--tx)}
+@media (max-width:560px){header{grid-template-columns:auto auto auto;justify-content:space-between;padding:0 12px 0 16px}.titulo-barra{font-size:18px}.marca svg{height:22px}}
+
+main{max-width:880px;margin:0 auto;padding:36px 16px 72px}
+h1{margin:0;font-size:clamp(32px,5vw,44px);line-height:1.1;letter-spacing:-.035em;font-weight:700}
+.sub{margin:6px 0 0;color:var(--mu);font-size:15.5px}
+
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;text-decoration:none;font-weight:600;font-size:15.5px;border-radius:8px;padding:9px 18px;border:1px solid transparent;cursor:pointer;background:var(--ac);color:#fff;transition:background .15s ease}
+.boton:hover{background:var(--ac2)}
+.boton:disabled{background:var(--li2);color:#fff;cursor:not-allowed}
+.boton.suave{background:var(--acBg);color:var(--ac)}
+.boton.suave:hover{background:#DCE5F6}
+.boton.peligro{background:var(--daBg);color:var(--da)}
+.boton.peligro:hover{background:#F9D9D5}
+.boton.peligro:disabled{background:var(--gr);color:#A19D97}
+.boton.peq{min-height:36px;padding:6px 12px;font-size:14px}
+.boton svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Campos (los del formulario de alta) */
+.campo{margin:0 0 18px}
+.lab{display:block;font-size:14px;font-weight:600;margin:0 0 8px}
+.ob{color:var(--ac)}
+.pq{font-size:13.5px;color:var(--mu);margin:8px 0 0}
+input[type=text],input[type=password],input[type=tel],input[type=email],input[type=url],input[type=number],input[type=date],input[type=time],select,textarea{
+  width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--li2);border-radius:8px;background:var(--s1);font-size:16px;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:84px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#A19D97;font-style:italic}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px var(--acBg)}
+input:disabled,textarea:disabled{background:var(--gr);color:var(--mu)}
+.datos{display:grid;grid-template-columns:250px minmax(0,1fr);gap:9px 20px;margin:0}
+.datos dt{color:var(--mu);font-size:14.5px;padding-top:1px}
+.datos dd{margin:0;font-size:15.5px}
+.datos dd.vacio-d{color:#A19D97}
+@media (max-width:560px){.datos{grid-template-columns:1fr;gap:2px}.datos dd{margin-bottom:10px}}
+
+/* Resumen del alta: una hoja A4 */
+.hoja{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--li);border-radius:6px;padding:48px 52px;box-shadow:0 10px 40px -20px rgba(0,0,0,.25)}
+.hoja .logo svg{height:30px;width:auto}
+.hoja .doc-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:22px;border-bottom:2px solid var(--tx)}
+.hoja .doc-cab p{margin:0;text-align:right;color:var(--mu);font-size:13.5px}
+.hoja h1{font-size:30px;margin:24px 0 4px}
+.hoja .sub{font-size:14.5px}
+.hoja h2{font-size:17px;letter-spacing:-.01em;margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--li)}
+.hoja p,.hoja li{font-size:14.5px}
+.hoja .tiene{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}
+.hoja .tiene li{display:flex;gap:10px;align-items:flex-start}
+.hoja .tiene i{width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:none;margin-top:1px}
+.hoja .tiene i svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hoja .tiene b{display:block;font-size:14.5px}
+.hoja .tiene span span{color:var(--mu);font-size:13.5px}
+.hoja .precio{display:flex;align-items:baseline;gap:10px;margin:4px 0 6px}
+.hoja .precio b{font-size:34px;letter-spacing:-.03em}
+.hoja .datos{grid-template-columns:170px minmax(0,1fr);gap:6px 16px}
+.hoja .datos dt{font-size:13.5px}.hoja .datos dd{font-size:14.5px}
+.hoja .pie{margin-top:34px;padding-top:14px;border-top:1px solid var(--li);color:var(--mu);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* Firmar: las dos casillas con su texto plegado */
+.firmar{margin-top:30px}
+.firmar>.lab{font-size:17px;margin-bottom:12px}
+.casilla{border:1px solid var(--li2);border-radius:12px;margin:0 0 10px;background:#fff}
+.casilla label{display:flex;gap:12px;align-items:flex-start;padding:14px 16px 8px;cursor:pointer;font-size:15px}
+.casilla label input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--ac)}
+.casilla details{padding:0 16px 12px 50px}
+.casilla summary{cursor:pointer;color:var(--ac);font-size:14px;font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:6px}
+.casilla summary::-webkit-details-marker{display:none}
+.casilla summary::after{content:"▾";font-size:12px;transition:transform .2s}
+.casilla details[open] summary::after{transform:rotate(180deg)}
+.legal h3{font-size:14.5px;margin:14px 0 4px}
+.legal p{font-size:14px;margin:0 0 6px;color:#37352F}
+.firmado-ok{margin-top:30px;padding:18px 20px;border-radius:12px;background:var(--okBg);color:var(--ok);font-size:15px}
+.firmado-ok b{color:var(--tx)}
+.barra-hoja{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:760px;margin:0 auto 18px}
+.nota-vista{max-width:760px;margin:0 auto 14px;padding:10px 14px;border-radius:10px;background:var(--gr);color:var(--mu);font-size:14px}
+@media (max-width:640px){.hoja{padding:28px 20px}.hoja .tiene{grid-template-columns:1fr}.hoja .datos{grid-template-columns:1fr;gap:2px}}
+@media print{
+  @page{size:A4;margin:12mm 14mm}
+  header,.barra-hoja,.solo-pantalla,.nota-vista,.firmar{display:none!important}
+  main{padding:0;max-width:none}
+  /* En papel, más apretado: que quepa en una hoja */
+  .hoja{border:0;box-shadow:none;padding:0;max-width:none}
+  .hoja .logo svg{height:24px}
+  .hoja .doc-cab{padding-bottom:12px}
+  .hoja .doc-cab p{font-size:11.5px}
+  .hoja h1{font-size:24px;margin:14px 0 2px}
+  .hoja .sub{font-size:12.5px;margin-top:2px}
+  .hoja h2{font-size:14px;margin:14px 0 6px;padding-bottom:4px}
+  .hoja .tiene{gap:5px 20px}
+  .hoja .tiene i{width:20px;height:20px}
+  .hoja .tiene b{font-size:12.5px}
+  .hoja .tiene span span{font-size:11.5px}
+  .hoja .datos{grid-template-columns:150px minmax(0,1fr);gap:2px 14px}
+  .hoja .datos dt{font-size:11.5px}.hoja .datos dd{font-size:12.5px;line-height:1.4}
+  .hoja p{font-size:12.5px}
+  .hoja .precio b{font-size:24px}
+  .firmado-ok{margin-top:14px;padding:10px 14px;font-size:12.5px}
+  .hoja .pie{margin-top:16px;padding-top:8px;font-size:10.5px}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.cargando{padding:60px 0;text-align:center;color:var(--mu)}
+.mensaje{max-width:520px;margin:40px auto;text-align:center}
+.mensaje h1{font-size:34px;margin-bottom:14px}
+.mensaje p{color:var(--mu);font-size:16px}
+.mensaje .boton{margin-top:10px}
+.firmar .boton{margin-top:4px}
+.error-firmar{color:var(--da)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logoGZ" viewBox="1.03 22.27 304.94 82.85"><path d="M38.720703125 100.9765625Q28.662109375 100.9765625 21.09375 96.435546875Q13.525390625 91.89453125 9.27734375 83.544921875Q5.029296875 75.1953125 5.029296875 63.720703125Q5.029296875 51.953125 9.3994140625 43.5791015625Q13.76953125 35.205078125 21.2890625 30.7373046875Q28.80859375 26.26953125 38.330078125 26.26953125Q44.3359375 26.26953125 49.5361328125 28.02734375Q54.736328125 29.78515625 58.8134765625 33.0322265625Q62.890625 36.279296875 65.5029296875 40.72265625Q68.115234375 45.166015625 68.9453125 50.48828125H55.615234375Q54.736328125 47.55859375 53.1982421875 45.263671875Q51.66015625 42.96875 49.4873046875 41.30859375Q47.314453125 39.6484375 44.5556640625 38.7939453125Q41.796875 37.939453125 38.4765625 37.939453125Q32.6171875 37.939453125 28.0029296875 40.91796875Q23.388671875 43.896484375 20.751953125 49.609375Q18.115234375 55.322265625 18.115234375 63.623046875Q18.115234375 71.826171875 20.751953125 77.5634765625Q23.388671875 83.30078125 28.02734375 86.3037109375Q32.666015625 89.306640625 38.76953125 89.306640625Q44.3359375 89.306640625 48.4130859375 87.158203125Q52.490234375 85.009765625 54.736328125 81.0546875Q56.8359375 77.294921875 56.93359375 72.216796875H40.13671875V61.962890625H69.580078125V70.703125Q69.580078125 80.029296875 65.6005859375 86.8408203125Q61.62109375 93.65234375 54.6630859375 97.314453125Q47.705078125 100.9765625 38.720703125 100.9765625Z M144.2265625 100.0V27.24609375H157.263671875V89.013671875H189.392578125V100.0Z M211.91796875 101.123046875Q206.7421875 101.123046875 202.591796875 99.2431640625Q198.44140625 97.36328125 196.048828125 93.701171875Q193.65625 90.0390625 193.65625 84.66796875Q193.65625 80.029296875 195.3896484375 77.001953125Q197.123046875 73.974609375 200.0771484375 72.16796875Q203.03125 70.361328125 206.7421875 69.43359375Q210.453125 68.505859375 214.45703125 68.115234375Q219.193359375 67.578125 222.171875 67.1875Q225.150390625 66.796875 226.5419921875 65.91796875Q227.93359375 65.0390625 227.93359375 63.18359375V62.939453125Q227.93359375 60.25390625 226.859375 58.3740234375Q225.78515625 56.494140625 223.6611328125 55.4931640625Q221.537109375 54.4921875 218.412109375 54.4921875Q215.23828125 54.4921875 212.9189453125 55.46875Q210.599609375 56.4453125 209.134765625 58.0078125Q207.669921875 59.5703125 206.986328125 61.376953125L195.21875 58.984375Q196.830078125 54.150390625 200.19921875 51.0009765625Q203.568359375 47.8515625 208.2314453125 46.2890625Q212.89453125 44.7265625 218.36328125 44.7265625Q222.220703125 44.7265625 226.1513671875 45.6298828125Q230.08203125 46.533203125 233.353515625 48.681640625Q236.625 50.830078125 238.626953125 54.443359375Q240.62890625 58.056640625 240.62890625 63.525390625V100.0H228.470703125V92.48046875H227.982421875Q226.76171875 94.775390625 224.6376953125 96.7529296875Q222.513671875 98.73046875 219.3642578125 99.9267578125Q216.21484375 101.123046875 211.91796875 101.123046875ZM215.189453125 91.69921875Q219.14453125 91.69921875 222.0009765625 90.13671875Q224.857421875 88.57421875 226.4443359375 86.0107421875Q228.03125 83.447265625 228.03125 80.419921875V73.974609375Q227.396484375 74.462890625 225.9072265625 74.90234375Q224.41796875 75.341796875 222.5869140625 75.68359375Q220.755859375 76.025390625 218.9736328125 76.26953125Q217.19140625 76.513671875 215.970703125 76.66015625Q213.138671875 77.05078125 210.84375 77.9296875Q208.548828125 78.80859375 207.2548828125 80.3955078125Q205.9609375 81.982421875 205.9609375 84.521484375Q205.9609375 86.865234375 207.1572265625 88.4521484375Q208.353515625 90.0390625 210.4287109375 90.869140625Q212.50390625 91.69921875 215.189453125 91.69921875Z M279.4140625 100.9765625Q274.775390625 100.9765625 271.650390625 99.3896484375Q268.525390625 97.802734375 266.669921875 95.556640625Q264.814453125 93.310546875 263.837890625 91.357421875H263.0078125V100.0H250.60546875V27.24609375H263.30078125V54.443359375H263.837890625Q264.814453125 52.490234375 266.62109375 50.244140625Q268.427734375 47.998046875 271.5283203125 46.3623046875Q274.62890625 44.7265625 279.462890625 44.7265625Q285.810546875 44.7265625 290.888671875 47.94921875Q295.966796875 51.171875 298.9697265625 57.4462890625Q301.97265625 63.720703125 301.97265625 72.802734375Q301.97265625 81.787109375 299.04296875 88.0859375Q296.11328125 94.384765625 291.0107421875 97.6806640625Q285.908203125 100.9765625 279.4140625 100.9765625ZM275.99609375 90.52734375Q280.244140625 90.52734375 283.125 88.2080078125Q286.005859375 85.888671875 287.470703125 81.8603515625Q288.935546875 77.83203125 288.935546875 72.75390625Q288.935546875 67.67578125 287.4951171875 63.6962890625Q286.0546875 59.716796875 283.173828125 57.4462890625Q280.29296875 55.17578125 275.99609375 55.17578125Q271.796875 55.17578125 268.916015625 57.373046875Q266.03515625 59.5703125 264.5458984375 63.5009765625Q263.056640625 67.431640625 263.056640625 72.75390625Q263.056640625 78.076171875 264.5458984375 82.080078125Q266.03515625 86.083984375 268.9404296875 88.3056640625Q271.845703125 90.52734375 275.99609375 90.52734375Z" fill="#111111"/><g transform="translate(73.402 27.000)"><path d="M9.000 9.000 L46.000 9.000 M48.627 14.466 L13.373 58.534 M16.000 64.000 L53.000 64.000" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="butt"/><circle cx="9" cy="9" r="9" fill="#111111"/><circle cx="53" cy="9" r="7" fill="none" stroke="#5B47B8" stroke-width="6"/><circle cx="9" cy="64" r="7" fill="none" stroke="#2383E2" stroke-width="6"/><circle cx="53" cy="64" r="10" fill="#16A34A"/></g></symbol></svg>
+<header id="cab"><p class="titulo-barra">Resumen del alta</p><a class="marca" href="https://gzlab.cloud" aria-label="GZLab"><svg viewBox="0 0 304.94 82.85" aria-hidden="true"><use href="#logoGZ" width="304.94" height="82.85"/></svg></a><span></span></header>
+<main id="app"><p class="cargando">Cargando…</p></main>
+<script>
+{
+// ── Común a la zona privada y a la página de firma (gzlab.cloud/resumen): lo que se puede conectar,
+//    cómo se leen los datos del alta y la hoja «Resumen del alta». Si se cambia aquí, cambiarlo en las dos.
+const IC = {
+  msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  tel: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  apps: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  movil: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  campana: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+  aviso: '<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>',
+  graf: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 17v-3M12 17v-5M16 17v-2"/>',
+  mega: '<path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 8a5 5 0 0 1 0 8"/><path d="M19 5a9 9 0 0 1 0 14"/>',
+  pdf: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M9 14h6M9 17h4"/>',
+  copiar: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  papelera: '<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',
+  enviar: '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',
+  firma: '<path d="M3 17c3-1 4-7 7-7s1 6 4 6 3-3 5-3"/><path d="M3 21h18"/>'
+};
+const TARJETAS = [
+  { k: 'whatsapp', t: 'Mensajería', d: 'Contesta en tu app de mensajería', c: '#16A34A', i: 'msg' },
+  { k: 'telefono', t: 'Llamadas', d: 'Atiende el teléfono con voz natural', c: '#2383E2', i: 'tel' },
+  { k: 'correo', t: 'Correo', d: 'Recibe y responde los correos', c: '#D9730D', i: 'mail' },
+  { k: 'aplicaciones', t: 'Aplicaciones', d: 'Integra las aplicaciones que usas', c: '#C14C8A', i: 'apps' },
+  { k: 'app', t: 'App personalizada', d: 'Exclusiva y adaptada a cada negocio', c: '#37352F', i: 'movil' },
+  { k: 'agenda', t: 'Agenda', d: 'Todas las citas en un sitio', c: '#1E3A8A', i: 'cal' },
+  { k: 'recordatorios', t: 'Recordatorios', d: 'Avisa a los clientes', c: '#CB912F', i: 'campana' },
+  { k: 'avisos', t: 'Avisos al móvil', d: 'Te informa al momento', c: '#0F7B6C', i: 'aviso' },
+  { k: 'informes', t: 'Informes', d: 'Resúmenes, gráficos, resultados', c: '#0B6E99', i: 'graf' },
+  { k: 'marketing', t: 'Marketing', d: 'Reseñas, campañas y bonos', c: '#B8336A', i: 'mega' }
+];
+const TAMANO = { pequeno: ['Negocio pequeño', 'uso ligero'], mediano: ['Negocio mediano', 'uso medio'], grande: ['Negocio grande', 'uso intensivo'] };
+const INFORMES = { resumen_dia: 'Resumen del día', resultados_mes: 'Resultados del mes', graficos: 'Gráficos' };
+const APPS = { ninguna: 'Ninguna', whatsapp: 'WhatsApp', telegram: 'Telegram', instagram: 'Instagram', gmail: 'Gmail', outlook: 'Outlook', calendar: 'Google Calendar', hojas: 'Excel u hojas de cálculo', reservas: 'App de reservas' };
+const ESTILO = { cercano: 'Cercano, con confianza', formal: 'Formal y educado', breve: 'Breve y al grano' };
+const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+const REGLAS = {
+  antel: { '0': 'Al momento', '30': 'Media hora antes', '60': 'Una hora antes', '120': 'Dos horas antes', '1440': 'Un día antes' },
+  hasta: { '7': 'Una semana', '14': 'Dos semanas', '30': 'Un mes', '60': 'Dos meses' },
+  anul: { sin: 'Sin norma', '2h': '2 horas antes', '24h': '24 horas antes' }
+};
+const LOGO = '<svg viewBox="0 0 304.94 82.85" aria-hidden="true"><use href="#logoGZ" width="304.94" height="82.85"/></svg>';
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fFecha = t => new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }).replace('.', '');
+const fLarga = t => new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+const fHora = t => new Date(t).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+const fFechaHora = t => fFecha(t) + ', ' + fHora(t);
+const fDia = iso => iso ? fLarga(iso + 'T12:00:00') : '';
+const tipoDe = d => d.negocio.tipo === 'barberia' ? 'Barbería' : 'Otro';
+const tarjeta = k => TARJETAS.find(x => x.k === k) || { k, t: k, d: '', c: '#615D59', i: 'apps' };
+const svg = i => `<svg viewBox="0 0 24 24">${IC[i]}</svg>`;
+const mayus = s => s.replace(/^./, c => c.toUpperCase());
+const enLista = arr => arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' y ' + arr[arr.length - 1];
+const sinCero = h => String(h || '').replace(/^0(?=[0-9]:)/, '');
+const horasTexto = o => o.jornada === 'continua' ? `de ${sinCero(o.m1)} a ${sinCero(o.m2)}` : `de ${sinCero(o.m1)} a ${sinCero(o.m2)} y de ${sinCero(o.t1)} a ${sinCero(o.t2)}`;
+function diasTexto(dias) {
+  const idx = dias.map(x => DIAS.indexOf(x)).sort((a, b) => a - b);
+  const seguidos = idx.length > 2 && idx.every((v, i) => i === 0 || v === idx[i - 1] + 1);
+  return seguidos ? `De ${DIAS[idx[0]]} a ${DIAS[idx[idx.length - 1]]}` : mayus(enLista(idx.map(i => DIAS[i])));
+}
+function horarioDe(d) {
+  const h = d.horario;
+  if (!h.dias.length) return [];
+  if (!h.distinto) return [[diasTexto(h.dias), horasTexto(h)]];
+  return DIAS.filter(x => h.dias.includes(x)).map(x => [mayus(x), horasTexto(Object.assign({ jornada: h.jornada }, h, h.porDia[x]))]);
+}
+function reglaTexto(s, base) {
+  if (s[base] === 'otra') return `${s[base + 'N'] || '?'} ${s[base + 'U']}${base === 'hasta' ? '' : ' antes'}`;
+  return REGLAS[base][s[base]] || '—';
+}
+const conOtras = (l, mapa, otras) => (l || []).map(k => k === 'otras' ? (otras || 'Otras') : (mapa[k] || k));
+const fila = (t, v) => `<dt>${t}</dt><dd${v ? '' : ' class="vacio-d"'}>${v || '—'}</dd>`;
+
+// La hoja «Resumen del alta»: la misma para la zona privada, para el negocio y para el PDF.
+// fecha = cuándo se envió (o hoy, si es una vista previa); extra = lo que va antes del pie (firmar o firmado).
+function hojaHTML(dd, ac, fecha, extra) {
+  const n = dd.negocio, s = dd.saber, con = k => dd.con.includes(k), nombres = dd.equipo.nombres.filter(Boolean);
+  const pago = conOtras(s.pago, {}, s.pagoOtras).join(', ');
+  const saber = [pago ? 'Pago: ' + esc(pago) : '', s.parking ? 'Aparcamiento: ' + esc(s.parking) : '', s.otra ? esc(s.otra) : ''].filter(Boolean).join('<br>');
+  return `<article class="hoja">
+      <div class="doc-cab"><span class="logo">${LOGO}</span><p>Resumen del alta<br>${fLarga(fecha)}</p></div>
+      <h1>${esc(n.nombre)}</h1>
+      <p class="sub">${[n.direccion, n.telefono, n.web, n.instagram].filter(Boolean).map(esc).join(' · ')}</p>
+      <p class="sub" style="margin-top:2px">Responsable: ${[dd.titular.nombre, dd.titular.movil, dd.titular.email].filter(Boolean).map(esc).join(' · ')}</p>
+      <h2>Funciones</h2>
+      <ul class="tiene">${dd.con.map(k => { const c = tarjeta(k); return `<li style="--c:${c.c}"><i>${svg(c.i)}</i><span><b>${c.t}</b><span>${c.d}</span></span></li>`; }).join('')}</ul>
+      <h2>Personalización</h2>
+      <dl class="datos">
+        ${fila('Tamaño', TAMANO[dd.tamano] ? TAMANO[dd.tamano][0] + ' · ' + TAMANO[dd.tamano][1] : '')}
+        ${n.nombreApp ? fila('Nombre en la app', esc(n.nombreApp)) : ''}
+        ${fila('Horario', horarioDe(dd).map(([x, y]) => x + ', ' + y).join('<br>'))}
+        ${fila('Servicios', dd.servicios.map(x => `${esc(x.nombre)} · ${esc(x.precio)} € · ${x.minutos} min`).join('<br>'))}
+        ${fila('Equipo', dd.equipo.n + (dd.equipo.n > 1 ? ' profesionales' : ' profesional') + (nombres.length ? ': ' + esc(enLista(nombres)) : '') + (dd.equipo.n > 1 ? `<br>${dd.equipo.agenda === 'separada' ? 'Una agenda por profesional' : 'Una agenda para todo el negocio'}` : ''))}
+        ${fila('Reservas', `Como mínimo: ${reglaTexto(s, 'antel').toLowerCase()}<br>Como máximo: ${reglaTexto(s, 'hasta').toLowerCase()}${s.hasta === 'otra' ? '' : ' antes'}`)}
+        ${s.anul ? fila('Anulaciones', reglaTexto(s, 'anul')) : ''}
+        ${fila('Clientes con hora fija', dd.fijos === 'si' ? 'Sí' : 'No')}
+        ${fila('La IA', mayus([dd.ia.nombre ? esc(dd.ia.nombre) : '', dd.ia.trato === 'usted' ? 'de usted' : 'de tú', (ESTILO[dd.ia.estilo] || '').toLowerCase(), dd.ia.idioma === 'cliente' ? 'en el idioma de cada cliente' : 'en castellano'].filter(Boolean).join(', ')))}
+        ${saber ? fila('Lo que la IA debe saber', saber) : ''}
+        ${con('informes') ? fila('Informes', esc(conOtras(dd.informes, INFORMES, dd.informesOtras).join(', '))) : ''}
+        ${con('whatsapp') || con('telefono') ? fila('Número de teléfono', dd.numero === 'actual' ? 'El de siempre, desviando las llamadas' : 'Uno nuevo, solo para el negocio') : ''}
+        ${fila('Aplicaciones', esc(conOtras(dd.apps, APPS, dd.appsOtras).join(', ')))}
+      </dl>
+      <h2>Precio</h2>
+      ${ac.precio ? `<div class="precio"><b>${esc(ac.precio)} €</b><span>al mes, IVA aparte</span></div>` : '<p style="color:var(--mu)">Falta poner el precio en el acuerdo.</p>'}
+      ${ac.condiciones ? `<p style="margin:0">${esc(ac.condiciones)}</p>` : ''}
+      <p style="margin:6px 0 0">Arranque: ${ac.arranque ? fDia(ac.arranque) : (dd.inicio === 'fecha' && dd.fecha ? fDia(dd.fecha) : 'lo antes posible')}</p>
+      ${extra || ''}
+      <div class="pie"><span>GZLab · gzlab026@gmail.com</span><span>Política de privacidad: gzlab.cloud/privacidad</span></div>
+    </article>`;
+}
+const firmadoHTML = f => `<div class="firmado-ok">Firmado por <b>${esc(f.nombre)}</b> el ${fLarga(f.cuando)} a las ${fHora(f.cuando)}, aceptando las Condiciones del servicio y el Tratamiento de datos (versión de ${esc(f.version)}).</div>`;
+
+// ── La página del enlace que recibe el negocio: el resumen de su alta tal como se le envió,
+//    las dos casillas y la firma. Habla con /webhook/alta-resumen (workflow «GZLab - Firma del alta»).
+const q = new URLSearchParams(location.search);
+const API = q.get('n') === 'pruebas' ? 'https://pruebas.gzlab.cloud/webhook/alta-resumen' : 'https://alta.gzlab.cloud/webhook/alta-resumen';
+const codigo = (q.get('c') || '').trim().toLowerCase();
+const $app = document.getElementById('app');
+
+async function llamar(cuerpo) {
+  try {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) });
+    return (await r.json()) || { ok: false };
+  } catch (e) { return { ok: false, mensaje: 'No se ha podido conectar. Revisa la conexión y prueba otra vez.', red: true }; }
+}
+
+function pintarMensaje(texto, reintentar) {
+  $app.innerHTML = `<div class="mensaje"><h1>Resumen del alta</h1><p>${esc(texto)}</p>
+    ${reintentar ? '<button type="button" class="boton" data-a="reintentar">Reintentar</button>' : '<p class="pq">Si lo necesitas, escríbenos a <a href="mailto:gzlab026@gmail.com">gzlab026@gmail.com</a>.</p>'}</div>`;
+}
+
+function firmarHTML(r) {
+  return `<div class="firmar" id="firmar"><span class="lab">Para firmar</span>
+      <div class="casilla"><label><input type="checkbox" id="ck-cond"><span>He leído y acepto las <b>Condiciones del servicio</b></span></label>
+        <details><summary>Leer</summary><div class="legal">${r.textos.condiciones}</div></details></div>
+      <div class="casilla"><label><input type="checkbox" id="ck-datos"><span>He leído y acepto el <b>Tratamiento de datos</b></span></label>
+        <details><summary>Leer</summary><div class="legal">${r.textos.datos}</div></details></div>
+      <div class="campo" style="margin-top:16px"><label class="lab" for="quien">Nombre y apellidos de quien firma</label><input type="text" id="quien" maxlength="120" autocomplete="name"></div>
+      <button type="button" class="boton" id="b-firmar" data-a="firmar" disabled>${svg('firma')}Firmar</button>
+      <p class="pq" id="pista-firmar">Este enlace caduca el ${fLarga(r.caduca)}.</p>
+    </div>`;
+}
+
+function pintarResumen(r) {
+  const cop = r.copia;
+  $app.innerHTML = `${r.firmado ? `<div class="barra-hoja"><span></span><button type="button" class="boton" data-a="imprimir">${svg('pdf')}Guardar en PDF</button></div>` : ''}
+    ${hojaHTML(cop.datos, cop.acuerdo, r.creado, r.firmado ? firmadoHTML(r.firma) : firmarHTML(r))}`;
+}
+
+async function cargar() {
+  if (!/^[0-9a-f]{32}$/.test(codigo)) { pintarMensaje('Este enlace no es válido.'); return; }
+  $app.innerHTML = '<p class="cargando">Cargando…</p>';
+  const r = await llamar({ c: codigo });
+  if (!r.ok) { pintarMensaje(r.mensaje || 'No se ha podido abrir el resumen.', r.red); return null; }
+  pintarResumen(r);
+  return r;
+}
+
+const listo = () => document.getElementById('ck-cond').checked && document.getElementById('ck-datos').checked && document.getElementById('quien').value.trim().length > 2;
+document.addEventListener('input', e => {
+  if (['ck-cond', 'ck-datos', 'quien'].includes(e.target.id)) document.getElementById('b-firmar').disabled = !listo();
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'ck-cond' || e.target.id === 'ck-datos') document.getElementById('b-firmar').disabled = !listo();
+});
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-a]'); if (!b) return;
+  const accion = b.dataset.a;
+  if (accion === 'imprimir') { print(); return; }
+  if (accion === 'reintentar') { cargar(); return; }
+  if (accion === 'firmar') {
+    if (!listo()) return;
+    const pista = document.getElementById('pista-firmar');
+    b.disabled = true; b.lastChild.textContent = 'Firmando…';
+    const r = await llamar({ c: codigo, accion: 'firmar', nombre: document.getElementById('quien').value.trim(), condiciones: true, tratamiento: true });
+    if (!r.ok) {
+      b.disabled = false; b.lastChild.textContent = 'Firmar';
+      pista.textContent = r.mensaje || 'No se ha podido firmar. Prueba otra vez.'; pista.className = 'pq error-firmar';
+      return;
+    }
+    const r2 = await cargar();
+    if (r2) { const ok = document.querySelector('.firmado-ok'); if (ok) ok.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  }
+});
+
+cargar();
+}
+</script>
+</body>
+</html>
