@@ -268,6 +268,7 @@ const NUEVO = () => ({
 });
 let d;
 try { d = Object.assign(NUEVO(), JSON.parse(localStorage.getItem('gzlab_alta_v3') || 'null') || {}); } catch (e) { d = NUEVO(); }
+if (d.enviada) d = NUEVO(); // una ya enviada no se vuelve a enseñar: se empieza limpia
 const guardar = () => { try { localStorage.setItem('gzlab_alta_v3', JSON.stringify(d)); } catch (e) {} };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const leer = p => p.split('.').reduce((o, k) => o == null ? o : o[k], d);
@@ -457,8 +458,7 @@ function cierre() {
 const form = document.getElementById('formulario');
 function pintarForm() {
   if (d.enviada) {
-    form.innerHTML = `<div class="hecho"><div class="bien">${OK_SVG}</div><h2>Alta recibida.</h2><p>Nos pondremos en contacto lo antes posible.</p>
-      <p style="margin-top:20px"><button type="button" class="boton suave" data-accion="otra">Empezar otra</button></p></div>`;
+    form.innerHTML = `<div class="hecho"><div class="bien">${OK_SVG}</div><h2>Alta recibida.</h2><p>Nos pondremos en contacto lo antes posible.</p></div>`;
     return;
   }
   form.innerHTML = ORDEN.filter(k => !VISIBLE[k] || VISIBLE[k]()).map(k => `<section class="sec" id="sec-${k}">${SECCIONES[k]()}</section>`).join('');
@@ -524,8 +524,6 @@ form.addEventListener('click', e => {
   } else if (b.dataset.accion === 'distinto') {
     const h = d.horario; h.distinto = !h.distinto;
     if (h.distinto) h.dias.forEach(x => { h.porDia[x] = Object.assign({ m1: h.m1, m2: h.m2, t1: h.t1, t2: h.t2 }, h.porDia[x]); });
-  } else if (b.dataset.accion === 'otra') {
-    d = NUEVO(); guardar(); pintarForm(); dibujarLineas(); TODOS.forEach(x => pintarConexion(x.k)); pintarResumen(); scrollTo(0, 0); return;
   } else if (b.dataset.ir) {
     const p = b.dataset.ir, el = document.getElementById(p.startsWith('sec-') || p === 'esquema' ? p : 'f-' + p) || form.querySelector(`[data-k="${p}"]`);
     if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (el.focus && !p.startsWith('sec-') && p !== 'esquema') setTimeout(() => el.focus({ preventScroll: true }), 350); }
@@ -557,7 +555,7 @@ form.addEventListener('submit', async e => {
     const r = await fetch(DESTINO, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...datos, trampa: document.getElementById('trampa').value }) });
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok) throw new Error(j.mensaje || '');
-    d.enviada = true; guardar(); pintarForm(); form.scrollIntoView({ behavior: 'smooth' });
+    d.enviada = true; try { localStorage.removeItem('gzlab_alta_v3'); } catch (e) {} pintarForm(); form.scrollIntoView({ behavior: 'smooth' });
   } catch (err) {
     res.textContent = (err.message ? err.message + ' ' : 'No se ha podido enviar. ') + 'Si sigue fallando, escríbenos a gzlab026@gmail.com.';
     boton.disabled = false; boton.textContent = 'Enviar alta';
