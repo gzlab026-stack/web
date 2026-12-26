@@ -1399,8 +1399,8 @@ document.querySelectorAll('input[name="contacto"]').forEach(r => r.addEventListe
 // ── Modo edición (solo en local): abrir con ?editar al final.
 if (/[?&]editar\b/.test(location.search)) { const s = document.createElement('script'); s.src = 'editar.js'; document.head.append(s); }
 
-// ── "Me interesa": va a nuestro n8n, que lo guarda y avisa al móvil.
-const DESTINO = 'https://alta.gzlab.cloud/webhook/alta-interesa';
+// ── "Me interesa": va al panel de GZLab, que lo guarda y avisa al móvil.
+const DESTINO = 'https://alta.gzlab.cloud/web/interesa';
 const f = document.getElementById('formulario');
 const res = document.getElementById('resultado');
 const boton = document.getElementById('enviar');

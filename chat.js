@@ -1,10 +1,10 @@
 /* Chat de IA de GZLab (6/12/2026).
    Botón redondo abajo a la derecha con la Z de nodos; al tocarlo se abre la ventanita del chat.
    Mientras la IA piensa, los nodos de la Z se encienden uno tras otro.
-   Habla con el Chat Trigger de nuestro n8n (respuesta por trozos, "streaming"). Sin librerías.
+   Habla con el panel de GZLab (panel_gzlab/app/src/web.js), que contesta por trozos. Sin librerías.
    CHAT_DESTINO = 'about:blank' → maqueta: respuestas de ejemplo, no se envía nada. */
 (() => {
-const CHAT_DESTINO = 'https://n8n.gzlab.cloud/webhook/7bc73525-0249-45b5-9e0f-c001bba44a58/chat';
+const CHAT_DESTINO = 'https://alta.gzlab.cloud/web/chat';
 const SALUDO = 'Hola, soy la IA de GZLab. Pregúntame lo que quieras sobre cómo podemos ayudar a tu negocio.';
 const SUGERENCIAS = ['¿Qué hacéis?', '¿Cuánto cuesta?', '¿Cuánto se tarda en tenerlo?'];
 const TXT = {
@@ -119,9 +119,10 @@ async function* ejemplo(t) {
   await new Promise(ok => setTimeout(ok, 1400));
   for (const p of r.split(/(?<= )/)) { await new Promise(ok => setTimeout(ok, 35)); yield p; }
 }
-// Respuesta real: el Chat Trigger de n8n manda líneas JSON ({type:'item', content}) mientras escribe
+// Respuesta real: líneas JSON mientras escribe, {"t":"trozo"}; si se corta, {"fallo":true}. 429 = se ha pasado el límite de mensajes
 async function* real(t) {
-  const r = await fetch(CHAT_DESTINO, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'sendMessage', sessionId: sesion, chatInput: t }) });
+  const r = await fetch(CHAT_DESTINO, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sesion, texto: t }) });
+  if (r.status === 429) return;
   if (!r.ok || !r.body) throw new Error('http ' + r.status);
   const lector = r.body.getReader(), dec = new TextDecoder();
   let resto = '';
@@ -130,7 +131,7 @@ async function* real(t) {
     if (done) break;
     resto += dec.decode(value, { stream: true });
     const lineas = resto.split('\n'); resto = lineas.pop();
-    for (const l of lineas) { if (!l.trim()) continue; let o; try { o = JSON.parse(l); } catch (e) { continue; } if (o.type === 'item' && o.content) yield o.content; if (o.type === 'error') throw new Error('n8n'); }
+    for (const l of lineas) { if (!l.trim()) continue; let o; try { o = JSON.parse(l); } catch (e) { continue; } if (o.fallo) throw new Error('cortado'); if (o.t) yield o.t; }
   }
 }
 
@@ -150,7 +151,7 @@ async function preguntar(texto) {
       if (!b) { espera.remove(); b = burbuja('gzc-ia', ''); }
       b.textContent += trozo; lista.scrollTop = lista.scrollHeight;
     }
-    // Respuesta vacía = el servidor no ha llamado a la IA porque se ha pasado el límite de mensajes
+    // Sin respuesta = se ha pasado el límite de mensajes
     if (!b) { espera.remove(); burbuja('gzc-aviso', TXT.limite); }
   } catch (e) {
     espera.remove();
