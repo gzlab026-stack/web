@@ -52,7 +52,6 @@ button.boton{font-family:inherit;cursor:pointer;background:none;color:var(--tx)}
 .barra .boton{padding:6px 14px;font-size:15px}
 @media (max-width:480px){.barra .boton{padding:6px 11px;font-size:14px}.marca svg{height:24px}}
 .derecha{justify-self:end;display:flex;align-items:center;gap:8px}
-@media (max-width:719px){.boton-alta{display:none}}
 .menu-btn{width:38px;height:38px;border:0;background:none;padding:9px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:5px}
 .menu-btn span{display:block;height:2px;border-radius:2px;background:var(--tx);transition:transform .25s ease,opacity .2s ease}
 header.abierto .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -578,13 +577,11 @@ footer{padding:56px 0 40px;font-size:15px}
         <li><a href="#precios">Precios</a></li>
         <li><a href="#como">Cómo lo hacemos</a></li>
         <li><a href="#nosotros">Quiénes somos</a></li>
-        <li class="solo-movil"><a href="alta">Formulario de alta</a></li>
       </ul>
     </nav>
     </div>
     <a class="marca" href="#inicio" aria-label="GZLab, inicio"><svg viewBox="0 0 304.94 82.85" aria-hidden="true"><use href="#logoGZ" width="304.94" height="82.85"/></svg></a>
     <div class="derecha">
-      <a class="boton secundario boton-alta" href="alta">Alta</a>
       <a class="boton primario" href="#contacto">Me interesa</a>
     </div>
   </div>
@@ -1220,7 +1217,6 @@ footer{padding:56px 0 40px;font-size:15px}
           <p id="gracias-texto">Te escribimos muy pronto.</p>
         </div>
         <div class="correo">¿Prefieres escribir? <a href="mailto:gzlab026@gmail.com">gzlab026@gmail.com</a></div>
-        <div class="correo">¿Ya lo tienes claro? Rellena el <a href="alta">formulario de alta</a></div>
       </div>
     </div>
   </section>
@@ -1231,7 +1227,7 @@ footer{padding:56px 0 40px;font-size:15px}
     <div class="pie-marca"><a class="marca" href="#inicio" aria-label="GZLab, inicio"><svg viewBox="0 0 304.94 82.85" aria-hidden="true"><use href="#logoGZ" width="304.94" height="82.85"/></svg></a><p>Automatización de procesos con IA para tu negocio.</p></div>
     <div class="pie-col"><h4>Qué hacemos</h4><a href="#servicios">Funciones</a><a href="#ejemplo">Un ejemplo</a><a href="#precios">Precios</a></div>
     <div class="pie-col"><h4>GZLab</h4><a href="#como">Cómo lo hacemos</a><a href="#nosotros">Quiénes somos</a><a href="#preguntas">Preguntas frecuentes</a></div>
-    <div class="pie-col"><h4>Contacto</h4><a href="#contacto">Me interesa</a><a href="alta">Formulario de alta</a><a href="mailto:gzlab026@gmail.com">gzlab026@gmail.com</a><a href="privacidad.html">Privacidad</a></div>
+    <div class="pie-col"><h4>Contacto</h4><a href="#contacto">Me interesa</a><a href="mailto:gzlab026@gmail.com">gzlab026@gmail.com</a><a href="privacidad.html">Privacidad</a></div>
   </div>
   <div class="contenedor pie-abajo">© 2026 GZLab · Tarragona</div>
 </footer>
@@ -1400,7 +1396,7 @@ document.querySelectorAll('input[name="contacto"]').forEach(r => r.addEventListe
 if (/[?&]editar\b/.test(location.search)) { const s = document.createElement('script'); s.src = 'editar.js'; document.head.append(s); }
 
 // ── "Me interesa": va al panel de GZLab, que lo guarda y avisa al móvil.
-const DESTINO = 'https://alta.gzlab.cloud/web/interesa';
+const DESTINO = 'https://web.gzlab.cloud/web/interesa';
 const f = document.getElementById('formulario');
 const res = document.getElementById('resultado');
 const boton = document.getElementById('enviar');

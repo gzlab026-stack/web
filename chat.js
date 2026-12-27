@@ -4,7 +4,7 @@
    Habla con el panel de GZLab (panel_gzlab/app/src/web.js), que contesta por trozos. Sin librerías.
    CHAT_DESTINO = 'about:blank' → maqueta: respuestas de ejemplo, no se envía nada. */
 (() => {
-const CHAT_DESTINO = 'https://alta.gzlab.cloud/web/chat';
+const CHAT_DESTINO = 'https://web.gzlab.cloud/web/chat';
 const SALUDO = 'Hola, soy la IA de GZLab. Pregúntame lo que quieras sobre cómo podemos ayudar a tu negocio.';
 const SUGERENCIAS = ['¿Qué hacéis?', '¿Cuánto cuesta?', '¿Cuánto se tarda en tenerlo?'];
 const TXT = {
