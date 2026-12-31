@@ -6,7 +6,7 @@
 (() => {
 const CHAT_DESTINO = 'https://web.gzlab.cloud/web/chat';
 const SALUDO = 'Hola, soy la IA de GZLab. Pregúntame lo que quieras sobre cómo podemos ayudar a tu negocio.';
-const SUGERENCIAS = ['¿Qué hacéis?', '¿Cuánto cuesta?', '¿Cuánto se tarda en tenerlo?'];
+const SUGERENCIAS = ['¿Qué hacéis?', '¿Cómo trabajáis?', '¿Cuánto se tarda en tenerlo?'];
 const TXT = {
   boton: 'Hablar con la IA de GZLab',
   titulo: 'IA de GZLab',
@@ -25,7 +25,7 @@ const Z = (cl) => `<svg class="${cl}" viewBox="0 0 64 64" aria-hidden="true"><pa
 const css = `
 .gzc,.gzc *{box-sizing:border-box}
 .gzc p{margin:0}
-.gzc-boton{position:fixed;right:20px;bottom:20px;z-index:40;width:60px;height:60px;border-radius:50%;border:1px solid var(--li,#E9E9E7);background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.06),0 14px 32px -12px rgba(0,0,0,.28);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .2s}
+.gzc-boton{position:fixed;right:20px;bottom:20px;z-index:40;width:60px;height:60px;border-radius:50%;border:1px solid var(--li,#E9E9E7);background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.06),0 14px 32px -12px rgba(0,0,0,.28);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .2s,opacity .2s,visibility .2s}
 .gzc-boton:hover{transform:translateY(-2px)}
 .gzc-boton:focus-visible,.gzc-panel button:focus-visible,.gzc-panel textarea:focus-visible{outline:2px solid var(--pu,#5B47B8);outline-offset:2px}
 .gzc-boton .gzc-z{width:32px;height:32px}
@@ -63,6 +63,7 @@ const css = `
 @keyframes gzcNodo{0%,100%{opacity:.25;transform:scale(.85)}25%{opacity:1;transform:scale(1.15)}50%{opacity:1;transform:scale(1)}}
 @media (max-width:600px){
   .gzc-boton{right:16px;bottom:16px;width:56px;height:56px}
+  .gzc-aparta .gzc-boton{opacity:0;visibility:hidden}
   .gzc-panel{inset:0;width:auto;height:auto;border-radius:0;border:0;padding-bottom:env(safe-area-inset-bottom)}
   .gzc-cab{padding-top:max(12px,env(safe-area-inset-top))}
 }
@@ -111,10 +112,13 @@ function abrir() {
 }
 function cerrar() { document.documentElement.classList.remove('gzc-abierto'); boton.setAttribute('aria-expanded', 'false'); boton.focus(); }
 
+// En el móvil, el botón se aparta mientras se ve el formulario, para no taparlo.
+const formulario = document.getElementById('formulario');
+if (formulario) new IntersectionObserver(([x]) => document.documentElement.classList.toggle('gzc-aparta', x.isIntersecting)).observe(formulario);
+
 // Respuesta de ejemplo para la maqueta (no se envía nada)
 async function* ejemplo(t) {
-  const r = /cuesta|precio/i.test(t) ? 'Depende del tamaño del negocio y de lo que necesites. Como orientación: negocio pequeño desde 60 € al mes, mediano desde 120 € y grande desde 240 € (IVA aparte, sin permanencia). ¿Quieres que te llamemos y lo vemos para tu caso?'
-    : /tarda|tener/i.test(t) ? 'Unas dos semanas. Primero te escuchamos, lo montamos con tus datos reales y lo probamos contigo antes de ponerlo en marcha.'
+  const r = /tarda|tener/i.test(t) ? 'Unas dos semanas. Primero te escuchamos, lo montamos con tus datos reales y lo probamos contigo antes de ponerlo en marcha.'
     : 'Automatizamos el día a día de tu negocio con IA: atender WhatsApp y llamadas, dar citas, recordatorios, una app a tu medida e informes. Lo adaptamos a cómo ya trabajas. ¿A qué se dedica tu negocio?';
   await new Promise(ok => setTimeout(ok, 1400));
   for (const p of r.split(/(?<= )/)) { await new Promise(ok => setTimeout(ok, 35)); yield p; }

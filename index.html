@@ -6,6 +6,14 @@
 <title>GZLab · Automatización de procesos para tu negocio</title>
 <meta name="description" content="Contesta a tus clientes por WhatsApp y por teléfono, apunta las citas y te avisa de lo importante. Agenda, clientes y tus números en una app sencilla, adaptada a tu negocio.">
 <meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gzlab.cloud/">
+<meta property="og:title" content="GZLab · Tu negocio funciona solo">
+<meta property="og:description" content="Automatización de procesos con IA que se integran a tu entorno de trabajo.">
+<meta property="og:image" content="https://gzlab.cloud/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="letra/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cstyle%3E.i%7Bfill%3A%23111111%7D.s%7Bstroke%3A%23111111%7D.m%7Bstroke%3A%235B47B8%7D.z%7Bstroke%3A%232383E2%7D.v%7Bfill%3A%2316A34A%7D%40media%20(prefers-color-scheme%3A%20dark)%7B.i%7Bfill%3A%23FFFFFF%7D.s%7Bstroke%3A%23FFFFFF%7D.m%7Bstroke%3A%23A898F0%7D.z%7Bstroke%3A%237DB8F2%7D.v%7Bfill%3A%234ADE80%7D%7D%3C%2Fstyle%3E%3Cpath%20d%3D%22M12.000%2014.000%20L47.000%2014.000%20M48.284%2017.345%20L15.716%2046.655%20M17.000%2050.000%20L52.000%2050.000%22%20fill%3D%22none%22%20class%3D%22s%22%20stroke-width%3D%224.5%22%20stroke-linecap%3D%22butt%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2214%22%20r%3D%226%22%20class%3D%22i%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2214%22%20r%3D%225%22%20fill%3D%22none%22%20class%3D%22m%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2250%22%20r%3D%225%22%20fill%3D%22none%22%20class%3D%22z%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2250%22%20r%3D%227%22%20class%3D%22v%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
@@ -177,8 +185,8 @@ h1{font-size:min(clamp(44px,7.8vw,92px),calc((100vw - 32px) / 8.6));line-height:
 .dia24.visible .barra24.de-ia{animation:iaLate 2.8s ease-in-out infinite}
 @keyframes iaLate{50%{box-shadow:inset 0 0 0 1px var(--pu)}}
 .barra24 .corto{display:none}
-@media (max-width:560px){.barra24 span{font-size:10.5px}.barra24 .largo{display:none}.barra24 .corto{display:inline}}
-.horas24{position:relative;height:18px;font-size:11.5px;color:var(--mu);font-variant-numeric:tabular-nums}
+@media (max-width:560px){.barra24 span{font-size:12px}.barra24 .largo{display:none}.barra24 .corto{display:inline}}
+.horas24{position:relative;height:18px;font-size:12.5px;color:var(--mu);font-variant-numeric:tabular-nums}
 .horas24 span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .horas24 span:first-child{transform:none}.horas24 span:last-child{transform:translateX(-100%)}
 .momentos{display:grid;gap:12px;margin-top:22px}
@@ -418,24 +426,6 @@ h2 .acento{color:var(--ac)}
 @media (min-width:980px){.hora{min-height:70vh}.horas{padding:10vh 0}}
 @media (max-width:979px){.hora{min-height:40vh}}
 
-/* Precios */
-.planes{display:none;gap:16px;margin-top:28px}
-.planes.abierto{display:grid;animation:entra .6s cubic-bezier(.2,.7,.2,1)}
-@keyframes entra{from{opacity:0;transform:translateY(16px)}}
-@media (min-width:820px){.planes{grid-template-columns:repeat(3,1fr)}}
-.plan{background:var(--gr);border:1px solid transparent;border-radius:var(--radio);padding:24px;display:flex;flex-direction:column;gap:8px}
-.plan.destacado{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
-.plan .tam{font-size:13px;font-weight:700;color:var(--ac);letter-spacing:.06em;text-transform:uppercase}
-.plan .nivel{font-size:17px;font-weight:600;letter-spacing:-.01em}
-.plan .cuanto{color:var(--mu);font-size:14.5px}
-.plan .precio{font-size:42px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:6px 0}
-.plan .precio small{font-size:15px;color:var(--mu);font-weight:500;letter-spacing:0}
-.plan ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:8px}
-.plan li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
-.plan li::before{content:"";flex:none;width:6px;height:11px;margin:5px 3px 0 5px;border-right:2px solid var(--ok);border-bottom:2px solid var(--ok);transform:rotate(45deg)}
-.plan .como{margin-top:auto;padding-top:10px;font-size:13.5px;color:var(--mu)}
-.nota-precios{grid-column:1/-1;color:var(--mu);font-size:14.5px;margin:6px 0 0}
-.nota-precios a{color:var(--ac);font-weight:600}
 
 /* Tecnología, seguida de "Cómo lo hacemos" */
 section.seguida{padding-top:0}
@@ -472,7 +462,6 @@ section.seguida{padding-top:0}
 .editando .tel-dia .telefono{height:auto;transform:none;margin:0}
 .editando .tel-dia .pantalla{height:520px;margin-bottom:12px}
 .editando .tel-dia{position:static}
-.editando .planes{display:grid}
 .editando .aparece,.editando .paso{opacity:1;transform:none}
 .editando .ejemplos{height:auto}
 .editando .ejemplo{position:static;opacity:1;transform:none;margin-bottom:18px}
@@ -558,7 +547,6 @@ footer{padding:56px 0 40px;font-size:15px}
   .ejemplo:not(.activo){opacity:0!important}
   .esquema .linea{stroke-dasharray:none;stroke-dashoffset:0;transition:none}
   .hora{opacity:1!important}
-  .planes.abierto{animation:none}
 }
 </style>
 </head>
@@ -574,7 +562,6 @@ footer{padding:56px 0 40px;font-size:15px}
       <ul id="menuLista">
         <li><a href="#servicios">Qué hacemos</a></li>
         <li><a href="#para-quien">Para tu negocio</a></li>
-        <li><a href="#precios">Precios</a></li>
         <li><a href="#como">Cómo lo hacemos</a></li>
         <li><a href="#nosotros">Quiénes somos</a></li>
       </ul>
@@ -1088,39 +1075,6 @@ footer{padding:56px 0 40px;font-size:15px}
     </div>
   </section>
 
-  <!-- PRECIOS: orientativos, detrás de un botón -->
-  <section id="precios">
-    <div class="contenedor">
-      <div class="titulo-seccion aparece">
-        <h2>Precio cerrado al mes.</h2>
-        <p>Según las funciones que elijas y el uso que tengan. Total transparencia: siempre sabes lo que pagas. Si un mes superas tu plan, te avisamos y no se cobra de más; si se mantiene, te proponemos el plan que mejor encaja.</p>
-      </div>
-      <button type="button" class="boton secundario" id="ver-precios" aria-expanded="false" aria-controls="planes">Ver ejemplos de precio</button>
-      <div class="planes" id="planes">
-        <div class="plan destacado">
-          <span class="tam">Negocio pequeño</span>
-          <span class="nivel">Lo esencial · uso ligero</span>
-          <span class="precio"><small>desde </small>60 €<small> /mes</small></span>
-          <ul><li>App personalizada</li><li>Recepcionista por WhatsApp</li><li>Recordatorios</li><li>Resumen del día</li></ul>
-          <span class="como">Como la barbería del ejemplo.</span>
-        </div>
-        <div class="plan">
-          <span class="tam">Negocio mediano</span>
-          <span class="nivel">Más completo · uso medio</span>
-          <span class="precio"><small>desde </small>120 €<small> /mes</small></span>
-          <ul><li>App personalizada</li><li>Recepcionista por WhatsApp y teléfono</li><li>Recordatorios</li><li>Citas fijas</li><li>Avisos al móvil</li><li>Resumen del día</li><li>Informes</li></ul>
-        </div>
-        <div class="plan">
-          <span class="tam">Negocio grande</span>
-          <span class="nivel">Más completo · uso intensivo</span>
-          <span class="precio"><small>desde </small>240 €<small> /mes</small></span>
-          <ul><li>Todo lo del mediano</li><li>Más conversaciones, llamadas y recordatorios</li></ul>
-        </div>
-        <p class="nota-precios">Precios orientativos, IVA aparte. Dependen de las funciones elegidas y del uso. Marketing, documentos y conexiones con otras herramientas, a medida. Te preparamos el tuyo sin compromiso. <a href="#contacto">Pide tu precio</a></p>
-      </div>
-    </div>
-  </section>
-
   <!-- CÓMO LO HACEMOS -->
   <section id="como">
     <div class="contenedor">
@@ -1189,8 +1143,8 @@ footer{padding:56px 0 40px;font-size:15px}
     <div class="contenedor">
       <div class="contacto">
         <div id="pedir">
-          <h2>Automático. Como debería ser.</h2>
-          <p>Déjanos tus datos y te contamos cómo funcionaría en tu negocio, como tú prefieras. Sin compromiso.</p>
+          <h2>¿Quieres saber más?</h2>
+          <p>Escríbenos o habla con nosotros.</p>
           <form class="formulario" id="formulario" novalidate>
             <fieldset class="via-contacto">
               <legend>¿Cómo prefieres que te contactemos?</legend>
@@ -1225,7 +1179,7 @@ footer{padding:56px 0 40px;font-size:15px}
 <footer>
   <div class="contenedor pie">
     <div class="pie-marca"><a class="marca" href="#inicio" aria-label="GZLab, inicio"><svg viewBox="0 0 304.94 82.85" aria-hidden="true"><use href="#logoGZ" width="304.94" height="82.85"/></svg></a><p>Automatización de procesos con IA para tu negocio.</p></div>
-    <div class="pie-col"><h4>Qué hacemos</h4><a href="#servicios">Funciones</a><a href="#ejemplo">Un ejemplo</a><a href="#precios">Precios</a></div>
+    <div class="pie-col"><h4>Qué hacemos</h4><a href="#servicios">Funciones</a><a href="#ejemplo">Un ejemplo</a></div>
     <div class="pie-col"><h4>GZLab</h4><a href="#como">Cómo lo hacemos</a><a href="#nosotros">Quiénes somos</a><a href="#preguntas">Preguntas frecuentes</a></div>
     <div class="pie-col"><h4>Contacto</h4><a href="#contacto">Me interesa</a><a href="mailto:gzlab026@gmail.com">gzlab026@gmail.com</a><a href="privacidad.html">Privacidad</a></div>
   </div>
@@ -1374,15 +1328,6 @@ function ver(k, desplazar) {
 }
 chips.forEach(ch => ch.addEventListener('click', () => ver(ch.dataset.k, true)));
 ver('whatsapp', false);
-
-// ── Precios: los ejemplos solo se ven al pulsar el botón.
-const botonPrecios = document.getElementById('ver-precios'), planes = document.getElementById('planes');
-botonPrecios.addEventListener('click', () => {
-  const abrir = !planes.classList.contains('abierto');
-  planes.classList.toggle('abierto', abrir);
-  botonPrecios.setAttribute('aria-expanded', abrir);
-  botonPrecios.textContent = abrir ? 'Ocultar ejemplos' : 'Ver ejemplos de precio';
-});
 
 // ── Me interesa: según cómo quiera que le contactemos, pide teléfono o correo.
 const campoTel = document.getElementById('campo-telefono'), campoEmail = document.getElementById('campo-email');
